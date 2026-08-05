@@ -16,6 +16,15 @@ export function TopBar({ role, onSwitchRole, onOpenAIChat, onOpenModule }: { rol
         Marketplace
       </button>
 
+      {/* Reseller Manager */}
+      <Link
+        to="/command-center"
+        className="hidden md:inline-flex items-center gap-2 rounded-lg bg-brand/15 px-3 py-2 text-xs font-semibold text-brand hover:bg-brand/25 transition border border-brand/30"
+      >
+        <LayoutDashboard className="h-3.5 w-3.5" />
+        Reseller Manager
+      </Link>
+
       {/* Search */}
       <div className="relative flex-1 max-w-2xl">
         <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
