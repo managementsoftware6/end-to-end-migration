@@ -17,19 +17,25 @@ import { Route as WallApprovalsRouteImport } from './routes/_wall.approvals'
 import { Route as WallAuditRouteImport } from './routes/_wall.audit'
 import { Route as WallCommandCenterRouteImport } from './routes/_wall.command-center'
 import { Route as WallCommissionRouteImport } from './routes/_wall.commission'
+import { Route as WallCommissionsRouteImport } from './routes/_wall.commissions'
 import { Route as WallCustomersRouteImport } from './routes/_wall.customers'
 import { Route as WallDocumentsRouteImport } from './routes/_wall.documents'
+import { Route as WallIncentivesRouteImport } from './routes/_wall.incentives'
 import { Route as WallKycRouteImport } from './routes/_wall.kyc'
 import { Route as WallLicensesRouteImport } from './routes/_wall.licenses'
 import { Route as WallNotificationsRouteImport } from './routes/_wall.notifications'
 import { Route as WallOrdersRouteImport } from './routes/_wall.orders'
+import { Route as WallPayoutsRouteImport } from './routes/_wall.payouts'
+import { Route as WallPoliciesRouteImport } from './routes/_wall.policies'
 import { Route as WallProductsRouteImport } from './routes/_wall.products'
 import { Route as WallReportsRouteImport } from './routes/_wall.reports'
 import { Route as WallResellersRouteImport } from './routes/_wall.resellers'
 import { Route as WallSettingsRouteImport } from './routes/_wall.settings'
 import { Route as WallSubscriptionsRouteImport } from './routes/_wall.subscriptions'
 import { Route as WallSupportRouteImport } from './routes/_wall.support'
+import { Route as WallTargetsRouteImport } from './routes/_wall.targets'
 import { Route as WallTerritoriesRouteImport } from './routes/_wall.territories'
+import { Route as WallTicketsRouteImport } from './routes/_wall.tickets'
 import { Route as WallWalletRouteImport } from './routes/_wall.wallet'
 import { Route as DashboardRoleRouteImport } from './routes/dashboard.$role'
 
@@ -72,6 +78,11 @@ const WallCommissionRoute = WallCommissionRouteImport.update({
   path: '/commission',
   getParentRoute: () => WallRoute,
 } as any)
+const WallCommissionsRoute = WallCommissionsRouteImport.update({
+  id: '/commissions',
+  path: '/commissions',
+  getParentRoute: () => WallRoute,
+} as any)
 const WallCustomersRoute = WallCustomersRouteImport.update({
   id: '/customers',
   path: '/customers',
@@ -80,6 +91,11 @@ const WallCustomersRoute = WallCustomersRouteImport.update({
 const WallDocumentsRoute = WallDocumentsRouteImport.update({
   id: '/documents',
   path: '/documents',
+  getParentRoute: () => WallRoute,
+} as any)
+const WallIncentivesRoute = WallIncentivesRouteImport.update({
+  id: '/incentives',
+  path: '/incentives',
   getParentRoute: () => WallRoute,
 } as any)
 const WallKycRoute = WallKycRouteImport.update({
@@ -100,6 +116,16 @@ const WallNotificationsRoute = WallNotificationsRouteImport.update({
 const WallOrdersRoute = WallOrdersRouteImport.update({
   id: '/orders',
   path: '/orders',
+  getParentRoute: () => WallRoute,
+} as any)
+const WallPayoutsRoute = WallPayoutsRouteImport.update({
+  id: '/payouts',
+  path: '/payouts',
+  getParentRoute: () => WallRoute,
+} as any)
+const WallPoliciesRoute = WallPoliciesRouteImport.update({
+  id: '/policies',
+  path: '/policies',
   getParentRoute: () => WallRoute,
 } as any)
 const WallProductsRoute = WallProductsRouteImport.update({
@@ -132,9 +158,19 @@ const WallSupportRoute = WallSupportRouteImport.update({
   path: '/support',
   getParentRoute: () => WallRoute,
 } as any)
+const WallTargetsRoute = WallTargetsRouteImport.update({
+  id: '/targets',
+  path: '/targets',
+  getParentRoute: () => WallRoute,
+} as any)
 const WallTerritoriesRoute = WallTerritoriesRouteImport.update({
   id: '/territories',
   path: '/territories',
+  getParentRoute: () => WallRoute,
+} as any)
+const WallTicketsRoute = WallTicketsRouteImport.update({
+  id: '/tickets',
+  path: '/tickets',
   getParentRoute: () => WallRoute,
 } as any)
 const WallWalletRoute = WallWalletRouteImport.update({
@@ -156,19 +192,25 @@ export interface FileRoutesByFullPath {
   '/audit': typeof WallAuditRoute
   '/command-center': typeof WallCommandCenterRoute
   '/commission': typeof WallCommissionRoute
+  '/commissions': typeof WallCommissionsRoute
   '/customers': typeof WallCustomersRoute
   '/documents': typeof WallDocumentsRoute
+  '/incentives': typeof WallIncentivesRoute
   '/kyc': typeof WallKycRoute
   '/licenses': typeof WallLicensesRoute
   '/notifications': typeof WallNotificationsRoute
   '/orders': typeof WallOrdersRoute
+  '/payouts': typeof WallPayoutsRoute
+  '/policies': typeof WallPoliciesRoute
   '/products': typeof WallProductsRoute
   '/reports': typeof WallReportsRoute
   '/resellers': typeof WallResellersRoute
   '/settings': typeof WallSettingsRoute
   '/subscriptions': typeof WallSubscriptionsRoute
   '/support': typeof WallSupportRoute
+  '/targets': typeof WallTargetsRoute
   '/territories': typeof WallTerritoriesRoute
+  '/tickets': typeof WallTicketsRoute
   '/wallet': typeof WallWalletRoute
   '/dashboard/$role': typeof DashboardRoleRoute
 }
@@ -180,19 +222,25 @@ export interface FileRoutesByTo {
   '/audit': typeof WallAuditRoute
   '/command-center': typeof WallCommandCenterRoute
   '/commission': typeof WallCommissionRoute
+  '/commissions': typeof WallCommissionsRoute
   '/customers': typeof WallCustomersRoute
   '/documents': typeof WallDocumentsRoute
+  '/incentives': typeof WallIncentivesRoute
   '/kyc': typeof WallKycRoute
   '/licenses': typeof WallLicensesRoute
   '/notifications': typeof WallNotificationsRoute
   '/orders': typeof WallOrdersRoute
+  '/payouts': typeof WallPayoutsRoute
+  '/policies': typeof WallPoliciesRoute
   '/products': typeof WallProductsRoute
   '/reports': typeof WallReportsRoute
   '/resellers': typeof WallResellersRoute
   '/settings': typeof WallSettingsRoute
   '/subscriptions': typeof WallSubscriptionsRoute
   '/support': typeof WallSupportRoute
+  '/targets': typeof WallTargetsRoute
   '/territories': typeof WallTerritoriesRoute
+  '/tickets': typeof WallTicketsRoute
   '/wallet': typeof WallWalletRoute
   '/dashboard/$role': typeof DashboardRoleRoute
 }
@@ -206,19 +254,25 @@ export interface FileRoutesById {
   '/_wall/audit': typeof WallAuditRoute
   '/_wall/command-center': typeof WallCommandCenterRoute
   '/_wall/commission': typeof WallCommissionRoute
+  '/_wall/commissions': typeof WallCommissionsRoute
   '/_wall/customers': typeof WallCustomersRoute
   '/_wall/documents': typeof WallDocumentsRoute
+  '/_wall/incentives': typeof WallIncentivesRoute
   '/_wall/kyc': typeof WallKycRoute
   '/_wall/licenses': typeof WallLicensesRoute
   '/_wall/notifications': typeof WallNotificationsRoute
   '/_wall/orders': typeof WallOrdersRoute
+  '/_wall/payouts': typeof WallPayoutsRoute
+  '/_wall/policies': typeof WallPoliciesRoute
   '/_wall/products': typeof WallProductsRoute
   '/_wall/reports': typeof WallReportsRoute
   '/_wall/resellers': typeof WallResellersRoute
   '/_wall/settings': typeof WallSettingsRoute
   '/_wall/subscriptions': typeof WallSubscriptionsRoute
   '/_wall/support': typeof WallSupportRoute
+  '/_wall/targets': typeof WallTargetsRoute
   '/_wall/territories': typeof WallTerritoriesRoute
+  '/_wall/tickets': typeof WallTicketsRoute
   '/_wall/wallet': typeof WallWalletRoute
   '/dashboard/$role': typeof DashboardRoleRoute
 }
@@ -232,19 +286,25 @@ export interface FileRouteTypes {
     | '/audit'
     | '/command-center'
     | '/commission'
+    | '/commissions'
     | '/customers'
     | '/documents'
+    | '/incentives'
     | '/kyc'
     | '/licenses'
     | '/notifications'
     | '/orders'
+    | '/payouts'
+    | '/policies'
     | '/products'
     | '/reports'
     | '/resellers'
     | '/settings'
     | '/subscriptions'
     | '/support'
+    | '/targets'
     | '/territories'
+    | '/tickets'
     | '/wallet'
     | '/dashboard/$role'
   fileRoutesByTo: FileRoutesByTo
@@ -256,19 +316,25 @@ export interface FileRouteTypes {
     | '/audit'
     | '/command-center'
     | '/commission'
+    | '/commissions'
     | '/customers'
     | '/documents'
+    | '/incentives'
     | '/kyc'
     | '/licenses'
     | '/notifications'
     | '/orders'
+    | '/payouts'
+    | '/policies'
     | '/products'
     | '/reports'
     | '/resellers'
     | '/settings'
     | '/subscriptions'
     | '/support'
+    | '/targets'
     | '/territories'
+    | '/tickets'
     | '/wallet'
     | '/dashboard/$role'
   id:
@@ -281,19 +347,25 @@ export interface FileRouteTypes {
     | '/_wall/audit'
     | '/_wall/command-center'
     | '/_wall/commission'
+    | '/_wall/commissions'
     | '/_wall/customers'
     | '/_wall/documents'
+    | '/_wall/incentives'
     | '/_wall/kyc'
     | '/_wall/licenses'
     | '/_wall/notifications'
     | '/_wall/orders'
+    | '/_wall/payouts'
+    | '/_wall/policies'
     | '/_wall/products'
     | '/_wall/reports'
     | '/_wall/resellers'
     | '/_wall/settings'
     | '/_wall/subscriptions'
     | '/_wall/support'
+    | '/_wall/targets'
     | '/_wall/territories'
+    | '/_wall/tickets'
     | '/_wall/wallet'
     | '/dashboard/$role'
   fileRoutesById: FileRoutesById
@@ -362,6 +434,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WallCommissionRouteImport
       parentRoute: typeof WallRoute
     }
+    '/_wall/commissions': {
+      id: '/_wall/commissions'
+      path: '/commissions'
+      fullPath: '/commissions'
+      preLoaderRoute: typeof WallCommissionsRouteImport
+      parentRoute: typeof WallRoute
+    }
     '/_wall/customers': {
       id: '/_wall/customers'
       path: '/customers'
@@ -374,6 +453,13 @@ declare module '@tanstack/react-router' {
       path: '/documents'
       fullPath: '/documents'
       preLoaderRoute: typeof WallDocumentsRouteImport
+      parentRoute: typeof WallRoute
+    }
+    '/_wall/incentives': {
+      id: '/_wall/incentives'
+      path: '/incentives'
+      fullPath: '/incentives'
+      preLoaderRoute: typeof WallIncentivesRouteImport
       parentRoute: typeof WallRoute
     }
     '/_wall/kyc': {
@@ -402,6 +488,20 @@ declare module '@tanstack/react-router' {
       path: '/orders'
       fullPath: '/orders'
       preLoaderRoute: typeof WallOrdersRouteImport
+      parentRoute: typeof WallRoute
+    }
+    '/_wall/payouts': {
+      id: '/_wall/payouts'
+      path: '/payouts'
+      fullPath: '/payouts'
+      preLoaderRoute: typeof WallPayoutsRouteImport
+      parentRoute: typeof WallRoute
+    }
+    '/_wall/policies': {
+      id: '/_wall/policies'
+      path: '/policies'
+      fullPath: '/policies'
+      preLoaderRoute: typeof WallPoliciesRouteImport
       parentRoute: typeof WallRoute
     }
     '/_wall/products': {
@@ -446,11 +546,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WallSupportRouteImport
       parentRoute: typeof WallRoute
     }
+    '/_wall/targets': {
+      id: '/_wall/targets'
+      path: '/targets'
+      fullPath: '/targets'
+      preLoaderRoute: typeof WallTargetsRouteImport
+      parentRoute: typeof WallRoute
+    }
     '/_wall/territories': {
       id: '/_wall/territories'
       path: '/territories'
       fullPath: '/territories'
       preLoaderRoute: typeof WallTerritoriesRouteImport
+      parentRoute: typeof WallRoute
+    }
+    '/_wall/tickets': {
+      id: '/_wall/tickets'
+      path: '/tickets'
+      fullPath: '/tickets'
+      preLoaderRoute: typeof WallTicketsRouteImport
       parentRoute: typeof WallRoute
     }
     '/_wall/wallet': {
@@ -477,19 +591,25 @@ interface WallRouteChildren {
   WallAuditRoute: typeof WallAuditRoute
   WallCommandCenterRoute: typeof WallCommandCenterRoute
   WallCommissionRoute: typeof WallCommissionRoute
+  WallCommissionsRoute: typeof WallCommissionsRoute
   WallCustomersRoute: typeof WallCustomersRoute
   WallDocumentsRoute: typeof WallDocumentsRoute
+  WallIncentivesRoute: typeof WallIncentivesRoute
   WallKycRoute: typeof WallKycRoute
   WallLicensesRoute: typeof WallLicensesRoute
   WallNotificationsRoute: typeof WallNotificationsRoute
   WallOrdersRoute: typeof WallOrdersRoute
+  WallPayoutsRoute: typeof WallPayoutsRoute
+  WallPoliciesRoute: typeof WallPoliciesRoute
   WallProductsRoute: typeof WallProductsRoute
   WallReportsRoute: typeof WallReportsRoute
   WallResellersRoute: typeof WallResellersRoute
   WallSettingsRoute: typeof WallSettingsRoute
   WallSubscriptionsRoute: typeof WallSubscriptionsRoute
   WallSupportRoute: typeof WallSupportRoute
+  WallTargetsRoute: typeof WallTargetsRoute
   WallTerritoriesRoute: typeof WallTerritoriesRoute
+  WallTicketsRoute: typeof WallTicketsRoute
   WallWalletRoute: typeof WallWalletRoute
 }
 
@@ -500,19 +620,25 @@ const WallRouteChildren: WallRouteChildren = {
   WallAuditRoute: WallAuditRoute,
   WallCommandCenterRoute: WallCommandCenterRoute,
   WallCommissionRoute: WallCommissionRoute,
+  WallCommissionsRoute: WallCommissionsRoute,
   WallCustomersRoute: WallCustomersRoute,
   WallDocumentsRoute: WallDocumentsRoute,
+  WallIncentivesRoute: WallIncentivesRoute,
   WallKycRoute: WallKycRoute,
   WallLicensesRoute: WallLicensesRoute,
   WallNotificationsRoute: WallNotificationsRoute,
   WallOrdersRoute: WallOrdersRoute,
+  WallPayoutsRoute: WallPayoutsRoute,
+  WallPoliciesRoute: WallPoliciesRoute,
   WallProductsRoute: WallProductsRoute,
   WallReportsRoute: WallReportsRoute,
   WallResellersRoute: WallResellersRoute,
   WallSettingsRoute: WallSettingsRoute,
   WallSubscriptionsRoute: WallSubscriptionsRoute,
   WallSupportRoute: WallSupportRoute,
+  WallTargetsRoute: WallTargetsRoute,
   WallTerritoriesRoute: WallTerritoriesRoute,
+  WallTicketsRoute: WallTicketsRoute,
   WallWalletRoute: WallWalletRoute,
 }
 
