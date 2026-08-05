@@ -69,7 +69,7 @@ export function SubBar() {
         </button>
 
         <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1 overflow-hidden text-[12px]">
-          <Link to="/" className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground">
+          <Link to="/command-center" className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground">
             <Home className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Dashboard</span>
           </Link>

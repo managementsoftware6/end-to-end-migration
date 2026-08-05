@@ -10,11 +10,113 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as WallAnalyticsRouteImport } from './routes/_wall.analytics'
+import { Route as WallApprovalsRouteImport } from './routes/_wall.approvals'
+import { Route as WallAuditRouteImport } from './routes/_wall.audit'
+import { Route as WallCommandCenterRouteImport } from './routes/_wall.command-center'
+import { Route as WallCommissionRouteImport } from './routes/_wall.commission'
+import { Route as WallCustomersRouteImport } from './routes/_wall.customers'
+import { Route as WallKycRouteImport } from './routes/_wall.kyc'
+import { Route as WallLicensesRouteImport } from './routes/_wall.licenses'
+import { Route as WallNotificationsRouteImport } from './routes/_wall.notifications'
+import { Route as WallOrdersRouteImport } from './routes/_wall.orders'
+import { Route as WallProductsRouteImport } from './routes/_wall.products'
+import { Route as WallReportsRouteImport } from './routes/_wall.reports'
+import { Route as WallResellersRouteImport } from './routes/_wall.resellers'
+import { Route as WallSettingsRouteImport } from './routes/_wall.settings'
+import { Route as WallSubscriptionsRouteImport } from './routes/_wall.subscriptions'
+import { Route as WallSupportRouteImport } from './routes/_wall.support'
+import { Route as WallWalletRouteImport } from './routes/_wall.wallet'
 import { Route as DashboardRoleRouteImport } from './routes/dashboard.$role'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WallAnalyticsRoute = WallAnalyticsRouteImport.update({
+  id: '/_wall/analytics',
+  path: '/analytics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WallApprovalsRoute = WallApprovalsRouteImport.update({
+  id: '/_wall/approvals',
+  path: '/approvals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WallAuditRoute = WallAuditRouteImport.update({
+  id: '/_wall/audit',
+  path: '/audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WallCommandCenterRoute = WallCommandCenterRouteImport.update({
+  id: '/_wall/command-center',
+  path: '/command-center',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WallCommissionRoute = WallCommissionRouteImport.update({
+  id: '/_wall/commission',
+  path: '/commission',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WallCustomersRoute = WallCustomersRouteImport.update({
+  id: '/_wall/customers',
+  path: '/customers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WallKycRoute = WallKycRouteImport.update({
+  id: '/_wall/kyc',
+  path: '/kyc',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WallLicensesRoute = WallLicensesRouteImport.update({
+  id: '/_wall/licenses',
+  path: '/licenses',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WallNotificationsRoute = WallNotificationsRouteImport.update({
+  id: '/_wall/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WallOrdersRoute = WallOrdersRouteImport.update({
+  id: '/_wall/orders',
+  path: '/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WallProductsRoute = WallProductsRouteImport.update({
+  id: '/_wall/products',
+  path: '/products',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WallReportsRoute = WallReportsRouteImport.update({
+  id: '/_wall/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WallResellersRoute = WallResellersRouteImport.update({
+  id: '/_wall/resellers',
+  path: '/resellers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WallSettingsRoute = WallSettingsRouteImport.update({
+  id: '/_wall/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WallSubscriptionsRoute = WallSubscriptionsRouteImport.update({
+  id: '/_wall/subscriptions',
+  path: '/subscriptions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WallSupportRoute = WallSupportRouteImport.update({
+  id: '/_wall/support',
+  path: '/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WallWalletRoute = WallWalletRouteImport.update({
+  id: '/_wall/wallet',
+  path: '/wallet',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoleRoute = DashboardRoleRouteImport.update({
@@ -25,27 +127,153 @@ const DashboardRoleRoute = DashboardRoleRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/analytics': typeof WallAnalyticsRoute
+  '/approvals': typeof WallApprovalsRoute
+  '/audit': typeof WallAuditRoute
+  '/command-center': typeof WallCommandCenterRoute
+  '/commission': typeof WallCommissionRoute
+  '/customers': typeof WallCustomersRoute
+  '/kyc': typeof WallKycRoute
+  '/licenses': typeof WallLicensesRoute
+  '/notifications': typeof WallNotificationsRoute
+  '/orders': typeof WallOrdersRoute
+  '/products': typeof WallProductsRoute
+  '/reports': typeof WallReportsRoute
+  '/resellers': typeof WallResellersRoute
+  '/settings': typeof WallSettingsRoute
+  '/subscriptions': typeof WallSubscriptionsRoute
+  '/support': typeof WallSupportRoute
+  '/wallet': typeof WallWalletRoute
   '/dashboard/$role': typeof DashboardRoleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/analytics': typeof WallAnalyticsRoute
+  '/approvals': typeof WallApprovalsRoute
+  '/audit': typeof WallAuditRoute
+  '/command-center': typeof WallCommandCenterRoute
+  '/commission': typeof WallCommissionRoute
+  '/customers': typeof WallCustomersRoute
+  '/kyc': typeof WallKycRoute
+  '/licenses': typeof WallLicensesRoute
+  '/notifications': typeof WallNotificationsRoute
+  '/orders': typeof WallOrdersRoute
+  '/products': typeof WallProductsRoute
+  '/reports': typeof WallReportsRoute
+  '/resellers': typeof WallResellersRoute
+  '/settings': typeof WallSettingsRoute
+  '/subscriptions': typeof WallSubscriptionsRoute
+  '/support': typeof WallSupportRoute
+  '/wallet': typeof WallWalletRoute
   '/dashboard/$role': typeof DashboardRoleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_wall/analytics': typeof WallAnalyticsRoute
+  '/_wall/approvals': typeof WallApprovalsRoute
+  '/_wall/audit': typeof WallAuditRoute
+  '/_wall/command-center': typeof WallCommandCenterRoute
+  '/_wall/commission': typeof WallCommissionRoute
+  '/_wall/customers': typeof WallCustomersRoute
+  '/_wall/kyc': typeof WallKycRoute
+  '/_wall/licenses': typeof WallLicensesRoute
+  '/_wall/notifications': typeof WallNotificationsRoute
+  '/_wall/orders': typeof WallOrdersRoute
+  '/_wall/products': typeof WallProductsRoute
+  '/_wall/reports': typeof WallReportsRoute
+  '/_wall/resellers': typeof WallResellersRoute
+  '/_wall/settings': typeof WallSettingsRoute
+  '/_wall/subscriptions': typeof WallSubscriptionsRoute
+  '/_wall/support': typeof WallSupportRoute
+  '/_wall/wallet': typeof WallWalletRoute
   '/dashboard/$role': typeof DashboardRoleRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dashboard/$role'
+  fullPaths:
+    | '/'
+    | '/analytics'
+    | '/approvals'
+    | '/audit'
+    | '/command-center'
+    | '/commission'
+    | '/customers'
+    | '/kyc'
+    | '/licenses'
+    | '/notifications'
+    | '/orders'
+    | '/products'
+    | '/reports'
+    | '/resellers'
+    | '/settings'
+    | '/subscriptions'
+    | '/support'
+    | '/wallet'
+    | '/dashboard/$role'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard/$role'
-  id: '__root__' | '/' | '/dashboard/$role'
+  to:
+    | '/'
+    | '/analytics'
+    | '/approvals'
+    | '/audit'
+    | '/command-center'
+    | '/commission'
+    | '/customers'
+    | '/kyc'
+    | '/licenses'
+    | '/notifications'
+    | '/orders'
+    | '/products'
+    | '/reports'
+    | '/resellers'
+    | '/settings'
+    | '/subscriptions'
+    | '/support'
+    | '/wallet'
+    | '/dashboard/$role'
+  id:
+    | '__root__'
+    | '/'
+    | '/_wall/analytics'
+    | '/_wall/approvals'
+    | '/_wall/audit'
+    | '/_wall/command-center'
+    | '/_wall/commission'
+    | '/_wall/customers'
+    | '/_wall/kyc'
+    | '/_wall/licenses'
+    | '/_wall/notifications'
+    | '/_wall/orders'
+    | '/_wall/products'
+    | '/_wall/reports'
+    | '/_wall/resellers'
+    | '/_wall/settings'
+    | '/_wall/subscriptions'
+    | '/_wall/support'
+    | '/_wall/wallet'
+    | '/dashboard/$role'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  WallAnalyticsRoute: typeof WallAnalyticsRoute
+  WallApprovalsRoute: typeof WallApprovalsRoute
+  WallAuditRoute: typeof WallAuditRoute
+  WallCommandCenterRoute: typeof WallCommandCenterRoute
+  WallCommissionRoute: typeof WallCommissionRoute
+  WallCustomersRoute: typeof WallCustomersRoute
+  WallKycRoute: typeof WallKycRoute
+  WallLicensesRoute: typeof WallLicensesRoute
+  WallNotificationsRoute: typeof WallNotificationsRoute
+  WallOrdersRoute: typeof WallOrdersRoute
+  WallProductsRoute: typeof WallProductsRoute
+  WallReportsRoute: typeof WallReportsRoute
+  WallResellersRoute: typeof WallResellersRoute
+  WallSettingsRoute: typeof WallSettingsRoute
+  WallSubscriptionsRoute: typeof WallSubscriptionsRoute
+  WallSupportRoute: typeof WallSupportRoute
+  WallWalletRoute: typeof WallWalletRoute
   DashboardRoleRoute: typeof DashboardRoleRoute
 }
 
@@ -56,6 +284,125 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_wall/analytics': {
+      id: '/_wall/analytics'
+      path: '/analytics'
+      fullPath: '/analytics'
+      preLoaderRoute: typeof WallAnalyticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_wall/approvals': {
+      id: '/_wall/approvals'
+      path: '/approvals'
+      fullPath: '/approvals'
+      preLoaderRoute: typeof WallApprovalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_wall/audit': {
+      id: '/_wall/audit'
+      path: '/audit'
+      fullPath: '/audit'
+      preLoaderRoute: typeof WallAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_wall/command-center': {
+      id: '/_wall/command-center'
+      path: '/command-center'
+      fullPath: '/command-center'
+      preLoaderRoute: typeof WallCommandCenterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_wall/commission': {
+      id: '/_wall/commission'
+      path: '/commission'
+      fullPath: '/commission'
+      preLoaderRoute: typeof WallCommissionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_wall/customers': {
+      id: '/_wall/customers'
+      path: '/customers'
+      fullPath: '/customers'
+      preLoaderRoute: typeof WallCustomersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_wall/kyc': {
+      id: '/_wall/kyc'
+      path: '/kyc'
+      fullPath: '/kyc'
+      preLoaderRoute: typeof WallKycRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_wall/licenses': {
+      id: '/_wall/licenses'
+      path: '/licenses'
+      fullPath: '/licenses'
+      preLoaderRoute: typeof WallLicensesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_wall/notifications': {
+      id: '/_wall/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof WallNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_wall/orders': {
+      id: '/_wall/orders'
+      path: '/orders'
+      fullPath: '/orders'
+      preLoaderRoute: typeof WallOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_wall/products': {
+      id: '/_wall/products'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof WallProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_wall/reports': {
+      id: '/_wall/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof WallReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_wall/resellers': {
+      id: '/_wall/resellers'
+      path: '/resellers'
+      fullPath: '/resellers'
+      preLoaderRoute: typeof WallResellersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_wall/settings': {
+      id: '/_wall/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof WallSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_wall/subscriptions': {
+      id: '/_wall/subscriptions'
+      path: '/subscriptions'
+      fullPath: '/subscriptions'
+      preLoaderRoute: typeof WallSubscriptionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_wall/support': {
+      id: '/_wall/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof WallSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_wall/wallet': {
+      id: '/_wall/wallet'
+      path: '/wallet'
+      fullPath: '/wallet'
+      preLoaderRoute: typeof WallWalletRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard/$role': {
@@ -70,18 +417,25 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  WallAnalyticsRoute: WallAnalyticsRoute,
+  WallApprovalsRoute: WallApprovalsRoute,
+  WallAuditRoute: WallAuditRoute,
+  WallCommandCenterRoute: WallCommandCenterRoute,
+  WallCommissionRoute: WallCommissionRoute,
+  WallCustomersRoute: WallCustomersRoute,
+  WallKycRoute: WallKycRoute,
+  WallLicensesRoute: WallLicensesRoute,
+  WallNotificationsRoute: WallNotificationsRoute,
+  WallOrdersRoute: WallOrdersRoute,
+  WallProductsRoute: WallProductsRoute,
+  WallReportsRoute: WallReportsRoute,
+  WallResellersRoute: WallResellersRoute,
+  WallSettingsRoute: WallSettingsRoute,
+  WallSubscriptionsRoute: WallSubscriptionsRoute,
+  WallSupportRoute: WallSupportRoute,
+  WallWalletRoute: WallWalletRoute,
   DashboardRoleRoute: DashboardRoleRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

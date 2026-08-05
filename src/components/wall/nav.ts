@@ -9,7 +9,7 @@ export type WallNavGroupNode = { label: string; icon: React.ComponentType<{ clas
 export type WallNavGroup = WallNavGroupNode | WallNavItem;
 
 export const NAV: WallNavGroup[] = [
-  { to: "/", label: "Dashboard", icon: LayoutDashboard },
+  { to: "/command-center", label: "Dashboard", icon: LayoutDashboard },
   {
     label: "Catalog", icon: Package, items: [
       { to: "/products", label: "Products", icon: Package },
