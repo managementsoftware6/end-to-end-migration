@@ -82,6 +82,14 @@ function NotSignedIn({ onPick }: { onPick: (r: RoleKey) => void }) {
           Go to login
         </a>
 
+        <Link
+          to="/command-center"
+          className="mt-3 block w-full text-center rounded-lg bg-brand/15 border border-brand/30 text-brand px-4 py-2.5 text-sm font-semibold transition hover:bg-brand/25"
+        >
+          <LayoutDashboard className="inline h-4 w-4 mr-2 align-text-bottom" />
+          Reseller Manager
+        </Link>
+
         <div className="mt-6 pt-4 border-t border-border">
           <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground mb-2">
             Dev preview · pick a role
