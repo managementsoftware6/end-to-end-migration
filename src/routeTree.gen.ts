@@ -18,6 +18,7 @@ import { Route as WallAuditRouteImport } from './routes/_wall.audit'
 import { Route as WallCommandCenterRouteImport } from './routes/_wall.command-center'
 import { Route as WallCommissionRouteImport } from './routes/_wall.commission'
 import { Route as WallCustomersRouteImport } from './routes/_wall.customers'
+import { Route as WallDocumentsRouteImport } from './routes/_wall.documents'
 import { Route as WallKycRouteImport } from './routes/_wall.kyc'
 import { Route as WallLicensesRouteImport } from './routes/_wall.licenses'
 import { Route as WallNotificationsRouteImport } from './routes/_wall.notifications'
@@ -74,6 +75,11 @@ const WallCommissionRoute = WallCommissionRouteImport.update({
 const WallCustomersRoute = WallCustomersRouteImport.update({
   id: '/customers',
   path: '/customers',
+  getParentRoute: () => WallRoute,
+} as any)
+const WallDocumentsRoute = WallDocumentsRouteImport.update({
+  id: '/documents',
+  path: '/documents',
   getParentRoute: () => WallRoute,
 } as any)
 const WallKycRoute = WallKycRouteImport.update({
@@ -151,6 +157,7 @@ export interface FileRoutesByFullPath {
   '/command-center': typeof WallCommandCenterRoute
   '/commission': typeof WallCommissionRoute
   '/customers': typeof WallCustomersRoute
+  '/documents': typeof WallDocumentsRoute
   '/kyc': typeof WallKycRoute
   '/licenses': typeof WallLicensesRoute
   '/notifications': typeof WallNotificationsRoute
@@ -174,6 +181,7 @@ export interface FileRoutesByTo {
   '/command-center': typeof WallCommandCenterRoute
   '/commission': typeof WallCommissionRoute
   '/customers': typeof WallCustomersRoute
+  '/documents': typeof WallDocumentsRoute
   '/kyc': typeof WallKycRoute
   '/licenses': typeof WallLicensesRoute
   '/notifications': typeof WallNotificationsRoute
@@ -199,6 +207,7 @@ export interface FileRoutesById {
   '/_wall/command-center': typeof WallCommandCenterRoute
   '/_wall/commission': typeof WallCommissionRoute
   '/_wall/customers': typeof WallCustomersRoute
+  '/_wall/documents': typeof WallDocumentsRoute
   '/_wall/kyc': typeof WallKycRoute
   '/_wall/licenses': typeof WallLicensesRoute
   '/_wall/notifications': typeof WallNotificationsRoute
@@ -224,6 +233,7 @@ export interface FileRouteTypes {
     | '/command-center'
     | '/commission'
     | '/customers'
+    | '/documents'
     | '/kyc'
     | '/licenses'
     | '/notifications'
@@ -247,6 +257,7 @@ export interface FileRouteTypes {
     | '/command-center'
     | '/commission'
     | '/customers'
+    | '/documents'
     | '/kyc'
     | '/licenses'
     | '/notifications'
@@ -271,6 +282,7 @@ export interface FileRouteTypes {
     | '/_wall/command-center'
     | '/_wall/commission'
     | '/_wall/customers'
+    | '/_wall/documents'
     | '/_wall/kyc'
     | '/_wall/licenses'
     | '/_wall/notifications'
@@ -355,6 +367,13 @@ declare module '@tanstack/react-router' {
       path: '/customers'
       fullPath: '/customers'
       preLoaderRoute: typeof WallCustomersRouteImport
+      parentRoute: typeof WallRoute
+    }
+    '/_wall/documents': {
+      id: '/_wall/documents'
+      path: '/documents'
+      fullPath: '/documents'
+      preLoaderRoute: typeof WallDocumentsRouteImport
       parentRoute: typeof WallRoute
     }
     '/_wall/kyc': {
@@ -459,6 +478,7 @@ interface WallRouteChildren {
   WallCommandCenterRoute: typeof WallCommandCenterRoute
   WallCommissionRoute: typeof WallCommissionRoute
   WallCustomersRoute: typeof WallCustomersRoute
+  WallDocumentsRoute: typeof WallDocumentsRoute
   WallKycRoute: typeof WallKycRoute
   WallLicensesRoute: typeof WallLicensesRoute
   WallNotificationsRoute: typeof WallNotificationsRoute
@@ -481,6 +501,7 @@ const WallRouteChildren: WallRouteChildren = {
   WallCommandCenterRoute: WallCommandCenterRoute,
   WallCommissionRoute: WallCommissionRoute,
   WallCustomersRoute: WallCustomersRoute,
+  WallDocumentsRoute: WallDocumentsRoute,
   WallKycRoute: WallKycRoute,
   WallLicensesRoute: WallLicensesRoute,
   WallNotificationsRoute: WallNotificationsRoute,
