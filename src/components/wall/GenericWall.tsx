@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import {
   Plus, Search, Filter, MoreHorizontal, Trash2, Eye, Download, Upload, ArrowUp, ArrowDown,
@@ -6,6 +6,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { WallHeader } from "@/components/wall/Shell";
+import { wallDelete, wallFetch, wallInsert, wallUpdate } from "@/lib/wall-db";
 import { Btn, EmptyState, KPI, SectionCard } from "@/components/wall/Empty";
 import { BulkBar } from "@/components/wall/BulkBar";
 import { StatusPill, StatusLegend } from "@/components/wall/StatusPill";
@@ -91,6 +92,9 @@ export type WallRowAction = {
 };
 
 export type WallConfig = {
+  /** When set, the wall reads/writes this backend table instead of local seed data. */
+  table?: string;
+  orderBy?: string;
   scope: string;
   entity: string;
   eyebrow: string;
@@ -159,11 +163,24 @@ export function GenericWall({ config }: { config: WallConfig }) {
   const [activeView, setActiveView] = useState<string | null>(null);
   const [recent, setRecent] = useLocal<string[]>(lsKey(config.scope, "recent"), []);
 
-  // First-paint loading skeleton (no fake latency beyond one frame batch).
+  // Backend-backed walls load real records; seed-only walls just drop the skeleton.
+  const reload = useCallback(async () => {
+    if (!config.table) return;
+    setLoading(true);
+    try {
+      setRows(await wallFetch(config.table, config.orderBy ?? "created_at"));
+    } catch (e: any) {
+      toast.error(`Could not load ${config.entity}s`, { description: e?.message });
+    } finally {
+      setLoading(false);
+    }
+  }, [config.table, config.orderBy, config.entity]);
+
   useEffect(() => {
+    if (config.table) { void reload(); return; }
     const t = setTimeout(() => setLoading(false), 350);
     return () => clearTimeout(t);
-  }, []);
+  }, [config.table, reload]);
 
   const visibleColumns = useMemo(() => {
     const order = colOrder.length ? colOrder : config.columns.map((c) => c.key);
@@ -270,6 +287,12 @@ export function GenericWall({ config }: { config: WallConfig }) {
   const applyRowPatch = (row: any, patch: Record<string, any>, action: string, summary: string) => {
     const updated = { ...row, ...patch, updated_at: new Date().toISOString() };
     setRows((p) => p.map((r) => (r.id === row.id ? updated : r)));
+    if (config.table) {
+      void wallUpdate(config.table, row.id, patch).catch((e: any) => {
+        toast.error("Save failed", { description: e?.message });
+        void reload();
+      });
+    }
     void recordAction({
       action: `${config.entity}.${action}`, entityType: config.entity, entityId: row.id,
       summary, before: row, after: updated,
@@ -287,6 +310,13 @@ export function GenericWall({ config }: { config: WallConfig }) {
       const copy = { ...row, id: crypto.randomUUID(), created_at: new Date().toISOString() };
       copy[config.primaryField] = `${row[config.primaryField]} (copy)`;
       setRows((p) => [copy, ...p]);
+      if (config.table) {
+        const { id: _drop, ...rest } = copy;
+        void wallInsert(config.table, rest).then(() => reload()).catch((e: any) => {
+          toast.error("Duplicate failed", { description: e?.message });
+          void reload();
+        });
+      }
       void recordAction({ action: `${config.entity}.duplicate`, entityType: config.entity, entityId: copy.id, summary: `Duplicated ${row[config.primaryField]}`, after: copy });
       toast.success(`${cap(config.entity)} duplicated`);
       return;
@@ -312,6 +342,12 @@ export function GenericWall({ config }: { config: WallConfig }) {
       const ids = new Set(targets.map((r) => r.id));
       const snapshot = rows;
       setRows((p) => p.filter((r) => !ids.has(r.id)));
+      if (config.table) {
+        void wallDelete(config.table, [...ids]).catch((e: any) => {
+          toast.error("Delete failed", { description: e?.message });
+          void reload();
+        });
+      }
       targets.forEach((r) => void recordAction({
         action: `${config.entity}.bulk_delete`, entityType: config.entity, entityId: r.id,
         summary: `Bulk deleted ${r[config.primaryField]}`, before: r,
@@ -323,6 +359,13 @@ export function GenericWall({ config }: { config: WallConfig }) {
     } else if (action.patch) {
       const snapshot = rows;
       setRows((p) => p.map((r) => (selectedIds.has(r.id) ? { ...r, ...action.patch, updated_at: now } : r)));
+      if (config.table) {
+        const patch = action.patch;
+        void Promise.all(targets.map((r) => wallUpdate(config.table!, r.id, patch))).catch((e: any) => {
+          toast.error("Bulk update failed", { description: e?.message });
+          void reload();
+        });
+      }
       targets.forEach((r) => void recordAction({
         action: `${config.entity}.bulk_${action.key}`, entityType: config.entity, entityId: r.id,
         summary: `Bulk ${action.label} · ${r[config.primaryField]}`,
@@ -357,7 +400,7 @@ export function GenericWall({ config }: { config: WallConfig }) {
         subtitle={config.subtitle}
         actions={
           <div className="flex flex-wrap items-center gap-2">
-            <ToolBtn label="Refresh" onClick={() => { setLoading(true); setTimeout(() => setLoading(false), 300); toast.success("Refreshed"); }}>
+            <ToolBtn label="Refresh" onClick={() => { if (config.table) { void reload(); toast.success("Refreshed"); return; } setLoading(true); setTimeout(() => setLoading(false), 300); toast.success("Refreshed"); }}>
               <RefreshCw className="h-3.5 w-3.5" />
             </ToolBtn>
             <ToolBtn label="Import from CSV" onClick={() => setImportOpen(true)}>
@@ -643,6 +686,12 @@ export function GenericWall({ config }: { config: WallConfig }) {
                 if (!deleteRow) return;
                 const snapshot = rows;
                 setRows((p) => p.filter((r) => r.id !== deleteRow.id));
+                if (config.table) {
+                  void wallDelete(config.table, [deleteRow.id]).catch((e: any) => {
+                    toast.error("Delete failed", { description: e?.message });
+                    void reload();
+                  });
+                }
                 void recordAction({
                   action: `${config.entity}.delete`, entityType: config.entity, entityId: deleteRow.id,
                   summary: `Deleted ${deleteRow[config.primaryField]}`, before: deleteRow,
@@ -674,6 +723,12 @@ export function GenericWall({ config }: { config: WallConfig }) {
           const now = new Date().toISOString();
           const row: Record<string, any> = { ...data, id: crypto.randomUUID(), created_at: now, updated_at: now };
           setRows((p) => [row, ...p]);
+          if (config.table) {
+            void wallInsert(config.table, data).then(() => reload()).catch((e: any) => {
+              toast.error("Create failed", { description: e?.message });
+              void reload();
+            });
+          }
           void recordAction({
             action: `${config.entity}.create`, entityType: config.entity, entityId: row.id,
             summary: `Created ${config.entity} "${row[config.primaryField]}"`, after: row,
@@ -719,6 +774,12 @@ export function GenericWall({ config }: { config: WallConfig }) {
           const now = new Date().toISOString();
           const created = imported.map((d) => ({ ...d, id: crypto.randomUUID(), created_at: now, updated_at: now }));
           setRows((p) => [...created, ...p]);
+          if (config.table) {
+            void Promise.all(imported.map((d) => wallInsert(config.table!, d))).then(() => reload()).catch((e: any) => {
+              toast.error("Import failed", { description: e?.message });
+              void reload();
+            });
+          }
           void recordAction({
             action: `${config.entity}.import`, entityType: config.entity,
             summary: `Imported ${created.length} ${config.entity}s from CSV`,
