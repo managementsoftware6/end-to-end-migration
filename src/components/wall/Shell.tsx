@@ -99,7 +99,7 @@ export function TopBar() {
                 <Link
                   key={n.to}
                   to={n.to}
-                  activeOptions={{ exact: n.to === "/" }}
+                  activeOptions={{ exact: n.to === "/command-center" }}
                   activeProps={{ className: "bg-primary-soft text-primary" }}
                   title={n.label}
                   className="inline-flex h-9 items-center gap-1.5 rounded-md px-2 text-[12.5px] font-semibold text-foreground/80 transition-colors hover:bg-accent hover:text-accent-foreground"
