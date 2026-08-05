@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WallRouteImport } from './routes/_wall'
 import { Route as WallAnalyticsRouteImport } from './routes/_wall.analytics'
+import { Route as WallApplicationsRouteImport } from './routes/_wall.applications'
 import { Route as WallApprovalsRouteImport } from './routes/_wall.approvals'
 import { Route as WallAuditRouteImport } from './routes/_wall.audit'
 import { Route as WallCommandCenterRouteImport } from './routes/_wall.command-center'
@@ -43,6 +44,11 @@ const WallRoute = WallRouteImport.update({
 const WallAnalyticsRoute = WallAnalyticsRouteImport.update({
   id: '/analytics',
   path: '/analytics',
+  getParentRoute: () => WallRoute,
+} as any)
+const WallApplicationsRoute = WallApplicationsRouteImport.update({
+  id: '/applications',
+  path: '/applications',
   getParentRoute: () => WallRoute,
 } as any)
 const WallApprovalsRoute = WallApprovalsRouteImport.update({
@@ -139,6 +145,7 @@ const DashboardRoleRoute = DashboardRoleRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/analytics': typeof WallAnalyticsRoute
+  '/applications': typeof WallApplicationsRoute
   '/approvals': typeof WallApprovalsRoute
   '/audit': typeof WallAuditRoute
   '/command-center': typeof WallCommandCenterRoute
@@ -161,6 +168,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/analytics': typeof WallAnalyticsRoute
+  '/applications': typeof WallApplicationsRoute
   '/approvals': typeof WallApprovalsRoute
   '/audit': typeof WallAuditRoute
   '/command-center': typeof WallCommandCenterRoute
@@ -185,6 +193,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_wall': typeof WallRouteWithChildren
   '/_wall/analytics': typeof WallAnalyticsRoute
+  '/_wall/applications': typeof WallApplicationsRoute
   '/_wall/approvals': typeof WallApprovalsRoute
   '/_wall/audit': typeof WallAuditRoute
   '/_wall/command-center': typeof WallCommandCenterRoute
@@ -209,6 +218,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/analytics'
+    | '/applications'
     | '/approvals'
     | '/audit'
     | '/command-center'
@@ -231,6 +241,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/analytics'
+    | '/applications'
     | '/approvals'
     | '/audit'
     | '/command-center'
@@ -254,6 +265,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_wall'
     | '/_wall/analytics'
+    | '/_wall/applications'
     | '/_wall/approvals'
     | '/_wall/audit'
     | '/_wall/command-center'
@@ -301,6 +313,13 @@ declare module '@tanstack/react-router' {
       path: '/analytics'
       fullPath: '/analytics'
       preLoaderRoute: typeof WallAnalyticsRouteImport
+      parentRoute: typeof WallRoute
+    }
+    '/_wall/applications': {
+      id: '/_wall/applications'
+      path: '/applications'
+      fullPath: '/applications'
+      preLoaderRoute: typeof WallApplicationsRouteImport
       parentRoute: typeof WallRoute
     }
     '/_wall/approvals': {
@@ -434,6 +453,7 @@ declare module '@tanstack/react-router' {
 
 interface WallRouteChildren {
   WallAnalyticsRoute: typeof WallAnalyticsRoute
+  WallApplicationsRoute: typeof WallApplicationsRoute
   WallApprovalsRoute: typeof WallApprovalsRoute
   WallAuditRoute: typeof WallAuditRoute
   WallCommandCenterRoute: typeof WallCommandCenterRoute
@@ -455,6 +475,7 @@ interface WallRouteChildren {
 
 const WallRouteChildren: WallRouteChildren = {
   WallAnalyticsRoute: WallAnalyticsRoute,
+  WallApplicationsRoute: WallApplicationsRoute,
   WallApprovalsRoute: WallApprovalsRoute,
   WallAuditRoute: WallAuditRoute,
   WallCommandCenterRoute: WallCommandCenterRoute,
