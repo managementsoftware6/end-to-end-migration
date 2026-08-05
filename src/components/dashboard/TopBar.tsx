@@ -1,6 +1,6 @@
-import { Search, Bell, MessageSquare, Sparkles, Wallet, Trophy, Zap, ChevronDown, Store, User, Settings, LogOut, Repeat, Check, Plus, Award, Hourglass, Coins, TrendingUp, Link2, QrCode, BadgeCheck } from "lucide-react";
+import { Search, Bell, MessageSquare, Sparkles, Wallet, Trophy, Zap, ChevronDown, Store, User, Settings, LogOut, Repeat, Check, Plus, Award, Hourglass, Coins, TrendingUp, Link2, QrCode, BadgeCheck, LayoutDashboard } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { LogoButton } from "./LogoButton";
 import { signOut } from "@/lib/auth-bridge";
 import { ROLES, ROLE_ORDER, type RoleConfig, type RoleKey } from "@/lib/roles";
@@ -15,6 +15,15 @@ export function TopBar({ role, onSwitchRole, onOpenAIChat, onOpenModule }: { rol
         <Store className="h-3.5 w-3.5" />
         Marketplace
       </button>
+
+      {/* Reseller Manager */}
+      <Link
+        to="/command-center"
+        className="hidden md:inline-flex items-center gap-2 rounded-lg bg-brand/15 px-3 py-2 text-xs font-semibold text-brand hover:bg-brand/25 transition border border-brand/30"
+      >
+        <LayoutDashboard className="h-3.5 w-3.5" />
+        Reseller Manager
+      </Link>
 
       {/* Search */}
       <div className="relative flex-1 max-w-2xl">
