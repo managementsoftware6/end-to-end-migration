@@ -27,6 +27,7 @@ import { Route as WallResellersRouteImport } from './routes/_wall.resellers'
 import { Route as WallSettingsRouteImport } from './routes/_wall.settings'
 import { Route as WallSubscriptionsRouteImport } from './routes/_wall.subscriptions'
 import { Route as WallSupportRouteImport } from './routes/_wall.support'
+import { Route as WallTerritoriesRouteImport } from './routes/_wall.territories'
 import { Route as WallWalletRouteImport } from './routes/_wall.wallet'
 import { Route as DashboardRoleRouteImport } from './routes/dashboard.$role'
 
@@ -119,6 +120,11 @@ const WallSupportRoute = WallSupportRouteImport.update({
   path: '/support',
   getParentRoute: () => WallRoute,
 } as any)
+const WallTerritoriesRoute = WallTerritoriesRouteImport.update({
+  id: '/territories',
+  path: '/territories',
+  getParentRoute: () => WallRoute,
+} as any)
 const WallWalletRoute = WallWalletRouteImport.update({
   id: '/wallet',
   path: '/wallet',
@@ -148,6 +154,7 @@ export interface FileRoutesByFullPath {
   '/settings': typeof WallSettingsRoute
   '/subscriptions': typeof WallSubscriptionsRoute
   '/support': typeof WallSupportRoute
+  '/territories': typeof WallTerritoriesRoute
   '/wallet': typeof WallWalletRoute
   '/dashboard/$role': typeof DashboardRoleRoute
 }
@@ -169,6 +176,7 @@ export interface FileRoutesByTo {
   '/settings': typeof WallSettingsRoute
   '/subscriptions': typeof WallSubscriptionsRoute
   '/support': typeof WallSupportRoute
+  '/territories': typeof WallTerritoriesRoute
   '/wallet': typeof WallWalletRoute
   '/dashboard/$role': typeof DashboardRoleRoute
 }
@@ -192,6 +200,7 @@ export interface FileRoutesById {
   '/_wall/settings': typeof WallSettingsRoute
   '/_wall/subscriptions': typeof WallSubscriptionsRoute
   '/_wall/support': typeof WallSupportRoute
+  '/_wall/territories': typeof WallTerritoriesRoute
   '/_wall/wallet': typeof WallWalletRoute
   '/dashboard/$role': typeof DashboardRoleRoute
 }
@@ -215,6 +224,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/subscriptions'
     | '/support'
+    | '/territories'
     | '/wallet'
     | '/dashboard/$role'
   fileRoutesByTo: FileRoutesByTo
@@ -236,6 +246,7 @@ export interface FileRouteTypes {
     | '/settings'
     | '/subscriptions'
     | '/support'
+    | '/territories'
     | '/wallet'
     | '/dashboard/$role'
   id:
@@ -258,6 +269,7 @@ export interface FileRouteTypes {
     | '/_wall/settings'
     | '/_wall/subscriptions'
     | '/_wall/support'
+    | '/_wall/territories'
     | '/_wall/wallet'
     | '/dashboard/$role'
   fileRoutesById: FileRoutesById
@@ -396,6 +408,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WallSupportRouteImport
       parentRoute: typeof WallRoute
     }
+    '/_wall/territories': {
+      id: '/_wall/territories'
+      path: '/territories'
+      fullPath: '/territories'
+      preLoaderRoute: typeof WallTerritoriesRouteImport
+      parentRoute: typeof WallRoute
+    }
     '/_wall/wallet': {
       id: '/_wall/wallet'
       path: '/wallet'
@@ -430,6 +449,7 @@ interface WallRouteChildren {
   WallSettingsRoute: typeof WallSettingsRoute
   WallSubscriptionsRoute: typeof WallSubscriptionsRoute
   WallSupportRoute: typeof WallSupportRoute
+  WallTerritoriesRoute: typeof WallTerritoriesRoute
   WallWalletRoute: typeof WallWalletRoute
 }
 
@@ -450,6 +470,7 @@ const WallRouteChildren: WallRouteChildren = {
   WallSettingsRoute: WallSettingsRoute,
   WallSubscriptionsRoute: WallSubscriptionsRoute,
   WallSupportRoute: WallSupportRoute,
+  WallTerritoriesRoute: WallTerritoriesRoute,
   WallWalletRoute: WallWalletRoute,
 }
 

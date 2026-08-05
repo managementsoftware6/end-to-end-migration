@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Map, Target, Users, Layers, Trash2, CheckCircle2, Pause } from "lucide-react";
+import { Map, Target, Layers, Trash2, CheckCircle2, Pause } from "lucide-react";
 import { GenericWall, StatusPill, type WallConfig } from "@/components/wall/GenericWall";
 
 export const Route = createFileRoute("/_wall/territories")({
@@ -60,7 +60,4 @@ const config: WallConfig = {
   ],
   searchFields: ["name", "code", "state", "manager_name"],
   primaryField: "name", subField: "code",
-  kpisIcon: undefined as never,
-} as WallConfig;
-
-void Users;
+};
