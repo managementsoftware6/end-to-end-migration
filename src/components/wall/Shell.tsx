@@ -9,6 +9,7 @@ import { SubBar } from "./SubBar";
 import { AppSidebar, useSidebarState } from "./AppSidebar";
 import { NAV, isGroup, type WallNavItem, type WallNavGroup, type WallNavGroupNode } from "./nav";
 import { useSearchEntries, requestOpen, type SearchEntry } from "@/lib/searchIndex";
+import { WallBrandProvider, useWallBrand, RESELLER_BRAND, type WallBrand } from "./brand";
 
 export { NAV, isGroup };
 export type { WallNavItem, WallNavGroup };
@@ -68,6 +69,8 @@ function NavDropdown({ group }: { group: WallNavGroupNode }) {
 
 export function TopBar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const brand = useWallBrand();
+  const NAV = brand.nav;
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/70">
@@ -81,13 +84,13 @@ export function TopBar() {
             <Menu className="h-4 w-4" />
           </button>
 
-          <Link to="/command-center" className="mr-2 flex shrink-0 items-center gap-2 lg:hidden">
+          <Link to={brand.home} className="mr-2 flex shrink-0 items-center gap-2 lg:hidden">
             <span className="grid h-8 w-8 place-items-center rounded-md bg-primary text-primary-foreground shadow-sm">
               <Crown className="h-4 w-4" />
             </span>
             <div className="hidden xl:block">
               <div className="text-[13px] font-bold leading-tight">Software Vala</div>
-              <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Reseller Manager</div>
+              <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{brand.product}</div>
             </div>
           </Link>
 
@@ -99,7 +102,7 @@ export function TopBar() {
                 <Link
                   key={n.to}
                   to={n.to}
-                  activeOptions={{ exact: n.to === "/command-center" }}
+                  activeOptions={{ exact: n.to === brand.home }}
                   activeProps={{ className: "bg-primary-soft text-primary" }}
                   title={n.label}
                   className="inline-flex h-9 items-center gap-1.5 rounded-md px-2 text-[12.5px] font-semibold text-foreground/80 transition-colors hover:bg-accent hover:text-accent-foreground"
@@ -144,6 +147,8 @@ export function TopBar() {
 }
 
 function MobileNavDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const brand = useWallBrand();
+  const NAV = brand.nav;
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   useEffect(() => {
     if (!open) return;
@@ -174,7 +179,7 @@ function MobileNavDrawer({ open, onClose }: { open: boolean; onClose: () => void
             </span>
             <div>
               <div className="text-[13px] font-bold leading-tight">Software Vala</div>
-              <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Reseller Manager</div>
+              <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{brand.product}</div>
             </div>
           </div>
           <button
@@ -235,7 +240,15 @@ function MobileNavDrawer({ open, onClose }: { open: boolean; onClose: () => void
   );
 }
 
-export function WallShell({ children }: { children: ReactNode }) {
+export function WallShell({ children, brand = RESELLER_BRAND }: { children: ReactNode; brand?: WallBrand }) {
+  return (
+    <WallBrandProvider value={brand}>
+      <WallShellInner>{children}</WallShellInner>
+    </WallBrandProvider>
+  );
+}
+
+function WallShellInner({ children }: { children: ReactNode }) {
   const { collapsed, toggleCollapsed } = useSidebarState();
   return (
     <div className="flex min-h-screen w-full bg-background text-foreground">
@@ -270,9 +283,9 @@ export function WallHeader({
 ============================================================ */
 
 type FlatNav = { to: string; label: string; group?: string; icon: React.ComponentType<{ className?: string }> };
-function flattenNav(): FlatNav[] {
+function flattenNav(nav: WallNavGroup[]): FlatNav[] {
   const out: FlatNav[] = [];
-  for (const n of NAV) {
+  for (const n of nav) {
     if (isGroup(n)) {
       for (const it of n.items) out.push({ ...it, group: n.label });
     } else {
@@ -305,6 +318,7 @@ function useLocalList(key: string) {
 }
 
 function GlobalSearch() {
+  const brand = useWallBrand();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [active, setActive] = useState(0);
@@ -312,7 +326,7 @@ function GlobalSearch() {
   const [saved, setSaved] = useLocalList("wall:search:saved");
   const navigate = useNavigate();
   const ref = useOutsideClose<HTMLDivElement>(() => setOpen(false));
-  const navItems = useMemo(() => flattenNav(), []);
+  const navItems = useMemo(() => flattenNav(brand.nav), [brand.nav]);
   const records = useSearchEntries();
 
 

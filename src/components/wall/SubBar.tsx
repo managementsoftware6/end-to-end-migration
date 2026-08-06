@@ -1,12 +1,13 @@
 import { Link, useRouter, useRouterState } from "@tanstack/react-router";
 import { ChevronRight, ArrowLeft, Home, Lock, ShieldCheck } from "lucide-react";
-import { NAV, type WallNavItem } from "./Shell";
+import { type WallNavItem, type WallNavGroup } from "./Shell";
+import { useWallBrand } from "./brand";
 
 /**
  * Flatten NAV into a path -> {label, group?} lookup so breadcrumbs render
  * the same labels as the Top Bar. Pure UI — no backend.
  */
-function flattenNav(): Record<string, { label: string; group?: string }> {
+function flattenNav(NAV: WallNavGroup[]): Record<string, { label: string; group?: string }> {
   const map: Record<string, { label: string; group?: string }> = {};
   for (const n of NAV ?? []) {
     if ("items" in n) {
@@ -36,6 +37,7 @@ function PermissionBadge() {
 
 export function SubBar() {
   const router = useRouter();
+  const brand = useWallBrand();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   if (pathname === "/") {
@@ -53,7 +55,7 @@ export function SubBar() {
     );
   }
 
-  const current = flattenNav()[pathname];
+  const current = flattenNav(brand.nav)[pathname];
 
   return (
     <div className="border-b border-border/60 bg-surface/40">
