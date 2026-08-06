@@ -1,7 +1,6 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { WallShell } from "@/components/wall/Shell";
 import { isManagerRole, managerBrand } from "@/lib/manager-walls";
-import { ROLES } from "@/lib/roles";
 
 export const Route = createFileRoute("/manager/$role")({
   beforeLoad: ({ params }) => {
@@ -21,5 +20,3 @@ function ManagerLayout() {
     </div>
   );
 }
-
-export { ROLES };
