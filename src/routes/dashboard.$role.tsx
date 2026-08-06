@@ -50,6 +50,10 @@ export const Route = createFileRoute("/dashboard/$role")({
     if (!isRoleKey(params.role)) {
       throw redirect({ to: "/" });
     }
+    // Manager roles share the Reseller Manager (Wall) experience.
+    if (params.role === "dev-manager" || params.role === "promise-tracker") {
+      throw redirect({ to: "/manager/$role", params: { role: params.role } });
+    }
   },
   validateSearch: zodValidator(dashboardSearchSchema),
   head: ({ params }) => {

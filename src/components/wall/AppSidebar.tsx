@@ -2,7 +2,8 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, PanelLeftClose, PanelLeftOpen, Search, Crown } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { NAV, type WallNavItem } from "./nav";
+import { type WallNavItem, type WallNavGroup } from "./nav";
+import { useWallBrand } from "./brand";
 
 const COLLAPSE_KEY = "sv:sidebar:collapsed";
 
@@ -25,7 +26,7 @@ export function useSidebarState() {
 
 type Group = { label: string; items: WallNavItem[] };
 
-function split() {
+function split(NAV: WallNavGroup[]) {
   const primary: WallNavItem[] = [];
   const groups: Group[] = [];
   for (const n of NAV) {
@@ -41,7 +42,8 @@ export function AppSidebar({
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [query, setQuery] = useState("");
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
-  const { primary, groups } = useMemo(() => split(), []);
+  const brand = useWallBrand();
+  const { primary, groups } = useMemo(() => split(brand.nav), [brand.nav]);
 
   const isActive = (to: string) => (to === "/" ? pathname === "/" : pathname.startsWith(to));
 
@@ -83,14 +85,14 @@ export function AppSidebar({
       )}
     >
       <div className={cn("flex h-16 shrink-0 items-center gap-2 border-b border-border px-3", collapsed && "justify-center px-0")}>
-        <Link to="/command-center" className="flex min-w-0 items-center gap-2">
+        <Link to={brand.home} className="flex min-w-0 items-center gap-2">
           <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-primary to-primary-glow font-bold text-primary-foreground">
             <Crown className="h-4 w-4" />
           </span>
           {!collapsed && (
             <span className="min-w-0">
               <span className="block truncate text-sm font-semibold tracking-tight">Software Vala</span>
-              <span className="block truncate text-[10px] uppercase tracking-wider text-muted-foreground">Reseller Manager</span>
+              <span className="block truncate text-[10px] uppercase tracking-wider text-muted-foreground">{brand.product}</span>
             </span>
           )}
         </Link>

@@ -38,6 +38,9 @@ import { Route as WallTerritoriesRouteImport } from './routes/_wall.territories'
 import { Route as WallTicketsRouteImport } from './routes/_wall.tickets'
 import { Route as WallWalletRouteImport } from './routes/_wall.wallet'
 import { Route as DashboardRoleRouteImport } from './routes/dashboard.$role'
+import { Route as ManagerRoleRouteImport } from './routes/manager.$role'
+import { Route as ManagerRoleIndexRouteImport } from './routes/manager.$role.index'
+import { Route as ManagerRoleModuleRouteImport } from './routes/manager.$role.$module'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -183,6 +186,21 @@ const DashboardRoleRoute = DashboardRoleRouteImport.update({
   path: '/dashboard/$role',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ManagerRoleRoute = ManagerRoleRouteImport.update({
+  id: '/manager/$role',
+  path: '/manager/$role',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ManagerRoleIndexRoute = ManagerRoleIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ManagerRoleRoute,
+} as any)
+const ManagerRoleModuleRoute = ManagerRoleModuleRouteImport.update({
+  id: '/$module',
+  path: '/$module',
+  getParentRoute: () => ManagerRoleRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -213,6 +231,9 @@ export interface FileRoutesByFullPath {
   '/tickets': typeof WallTicketsRoute
   '/wallet': typeof WallWalletRoute
   '/dashboard/$role': typeof DashboardRoleRoute
+  '/manager/$role': typeof ManagerRoleRouteWithChildren
+  '/manager/$role/$module': typeof ManagerRoleModuleRoute
+  '/manager/$role/': typeof ManagerRoleIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -243,6 +264,8 @@ export interface FileRoutesByTo {
   '/tickets': typeof WallTicketsRoute
   '/wallet': typeof WallWalletRoute
   '/dashboard/$role': typeof DashboardRoleRoute
+  '/manager/$role/$module': typeof ManagerRoleModuleRoute
+  '/manager/$role': typeof ManagerRoleIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -275,6 +298,9 @@ export interface FileRoutesById {
   '/_wall/tickets': typeof WallTicketsRoute
   '/_wall/wallet': typeof WallWalletRoute
   '/dashboard/$role': typeof DashboardRoleRoute
+  '/manager/$role': typeof ManagerRoleRouteWithChildren
+  '/manager/$role/$module': typeof ManagerRoleModuleRoute
+  '/manager/$role/': typeof ManagerRoleIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -307,6 +333,9 @@ export interface FileRouteTypes {
     | '/tickets'
     | '/wallet'
     | '/dashboard/$role'
+    | '/manager/$role'
+    | '/manager/$role/$module'
+    | '/manager/$role/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -337,6 +366,8 @@ export interface FileRouteTypes {
     | '/tickets'
     | '/wallet'
     | '/dashboard/$role'
+    | '/manager/$role/$module'
+    | '/manager/$role'
   id:
     | '__root__'
     | '/'
@@ -368,12 +399,16 @@ export interface FileRouteTypes {
     | '/_wall/tickets'
     | '/_wall/wallet'
     | '/dashboard/$role'
+    | '/manager/$role'
+    | '/manager/$role/$module'
+    | '/manager/$role/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   WallRoute: typeof WallRouteWithChildren
   DashboardRoleRoute: typeof DashboardRoleRoute
+  ManagerRoleRoute: typeof ManagerRoleRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -581,6 +616,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRoleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/manager/$role': {
+      id: '/manager/$role'
+      path: '/manager/$role'
+      fullPath: '/manager/$role'
+      preLoaderRoute: typeof ManagerRoleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/manager/$role/': {
+      id: '/manager/$role/'
+      path: '/'
+      fullPath: '/manager/$role/'
+      preLoaderRoute: typeof ManagerRoleIndexRouteImport
+      parentRoute: typeof ManagerRoleRoute
+    }
+    '/manager/$role/$module': {
+      id: '/manager/$role/$module'
+      path: '/$module'
+      fullPath: '/manager/$role/$module'
+      preLoaderRoute: typeof ManagerRoleModuleRouteImport
+      parentRoute: typeof ManagerRoleRoute
+    }
   }
 }
 
@@ -644,10 +700,25 @@ const WallRouteChildren: WallRouteChildren = {
 
 const WallRouteWithChildren = WallRoute._addFileChildren(WallRouteChildren)
 
+interface ManagerRoleRouteChildren {
+  ManagerRoleModuleRoute: typeof ManagerRoleModuleRoute
+  ManagerRoleIndexRoute: typeof ManagerRoleIndexRoute
+}
+
+const ManagerRoleRouteChildren: ManagerRoleRouteChildren = {
+  ManagerRoleModuleRoute: ManagerRoleModuleRoute,
+  ManagerRoleIndexRoute: ManagerRoleIndexRoute,
+}
+
+const ManagerRoleRouteWithChildren = ManagerRoleRoute._addFileChildren(
+  ManagerRoleRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   WallRoute: WallRouteWithChildren,
   DashboardRoleRoute: DashboardRoleRoute,
+  ManagerRoleRoute: ManagerRoleRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
