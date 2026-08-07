@@ -1,14 +1,26 @@
-import { Search, Bell, MessageSquare, Sparkles, Wallet, Trophy, Zap, ChevronDown, Store, User, Settings, LogOut, Repeat, Check, Plus, Award, Hourglass, Coins, TrendingUp, Link2, QrCode, BadgeCheck, LayoutDashboard } from "lucide-react";
+import { Search, Bell, MessageSquare, Sparkles, Wallet, Trophy, Zap, ChevronDown, Store, User, Settings, LogOut, Repeat, Check, Plus, Award, Hourglass, Coins, TrendingUp, Link2, QrCode, BadgeCheck, LayoutDashboard, Menu } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { LogoButton } from "./LogoButton";
 import { signOut } from "@/lib/auth-bridge";
+import { useHeaderBadges, formatBadge } from "@/lib/header-badges";
 import { ROLES, ROLE_ORDER, type RoleConfig, type RoleKey } from "@/lib/roles";
 
-export function TopBar({ role, onSwitchRole, onOpenAIChat, onOpenModule }: { role: RoleConfig; onSwitchRole: (r: RoleKey) => void; onOpenAIChat?: () => void; onOpenModule?: (k: string) => void }) {
+export function TopBar({ role, onSwitchRole, onOpenAIChat, onOpenModule, onOpenMenu }: { role: RoleConfig; onSwitchRole: (r: RoleKey) => void; onOpenAIChat?: () => void; onOpenModule?: (k: string) => void; onOpenMenu?: () => void }) {
+  const badges = useHeaderBadges();
   return (
-    <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-border bg-background/80 backdrop-blur px-4 lg:px-6 h-16">
-      <LogoButton />
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-2.5 border-b border-border bg-background/75 px-3 backdrop-blur-xl lg:px-5">
+      <button
+        onClick={onOpenMenu}
+        aria-label="Open menu"
+        className="icon3d grid h-9 w-9 shrink-0 place-items-center rounded-lg lg:hidden"
+      >
+        <Menu className="h-4 w-4" />
+      </button>
+      <div className="lg:hidden">
+        <LogoButton />
+      </div>
+
 
       {/* Marketplace quick return */}
       <button className="hidden md:inline-flex items-center gap-2 rounded-lg bg-surface px-3 py-2 text-xs font-medium text-foreground/90 hover:bg-surface-2 transition border border-border">
