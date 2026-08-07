@@ -1,8 +1,10 @@
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
-import { Sidebar } from "@/components/dashboard/Sidebar";
+import { Sidebar, useDashboardSidebarState } from "@/components/dashboard/Sidebar";
+import { RoleBanner } from "@/components/dashboard/RoleBanner";
+import { setHeaderBadges } from "@/lib/header-badges";
 import { TopBar } from "@/components/dashboard/TopBar";
 import { Hero } from "@/components/dashboard/Hero";
 import { VendorSliderHero } from "@/components/dashboard/VendorSliderHero";
@@ -73,6 +75,12 @@ function DashboardPage() {
   const search = Route.useSearch();
   const navigate = useNavigate();
   const [activeModule, setActiveModule] = useState<string | null>(null);
+  const sidebar = useDashboardSidebarState();
+
+  // Seed the shared badge counts that the top bar and the banner both read.
+  useEffect(() => {
+    setHeaderBadges({ notifications: 8, messages: 3, approvals: 5, tasks: 12 });
+  }, []);
   const cfg = ROLES[role as RoleKey];
   const kpiTone = search.kpiTone as KpiTone;
   const kpiSort = search.kpiSort as KpiSort;
@@ -134,10 +142,19 @@ function DashboardPage() {
 
   return (
     <div className="min-h-screen flex bg-background text-foreground">
-      <Sidebar role={cfg} activeModule={activeModule} onSelectModule={setActiveModule} />
+      <Sidebar
+        role={cfg}
+        activeModule={activeModule}
+        onSelectModule={setActiveModule}
+        collapsed={sidebar.collapsed}
+        onToggleCollapsed={sidebar.toggleCollapsed}
+        mobileOpen={sidebar.mobileOpen}
+        onCloseMobile={() => sidebar.setMobileOpen(false)}
+      />
       <div className="flex-1 min-w-0 flex flex-col">
-        <TopBar role={cfg} onSwitchRole={switchRole} onOpenAIChat={() => setActiveModule("ai-chat")} onOpenModule={(k) => setActiveModule(k)} />
-        <main className="flex-1 px-4 md:px-6 py-5 space-y-5 overflow-x-hidden">
+        <TopBar role={cfg} onSwitchRole={switchRole} onOpenAIChat={() => setActiveModule("ai-chat")} onOpenModule={(k) => setActiveModule(k)} onOpenMenu={() => sidebar.setMobileOpen(true)} />
+        <main className="flex-1 px-4 md:px-6 py-4 space-y-4 overflow-x-hidden">
+          <RoleBanner role={cfg} gradient={ROLE_BANNER_GRADIENTS[role as RoleKey]} context={activeLabel} />
           <Breadcrumbs items={crumbs} />
           {isAIChat ? (
             <ModuleBoundary onReset={() => setActiveModule(null)}><AIChatWorkspace onBack={() => setActiveModule(null)} /></ModuleBoundary>
