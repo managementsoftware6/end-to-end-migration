@@ -1,14 +1,26 @@
-import { Search, Bell, MessageSquare, Sparkles, Wallet, Trophy, Zap, ChevronDown, Store, User, Settings, LogOut, Repeat, Check, Plus, Award, Hourglass, Coins, TrendingUp, Link2, QrCode, BadgeCheck, LayoutDashboard } from "lucide-react";
+import { Search, Bell, MessageSquare, Sparkles, Wallet, Trophy, Zap, ChevronDown, Store, User, Settings, LogOut, Repeat, Check, Plus, Award, Hourglass, Coins, TrendingUp, Link2, QrCode, BadgeCheck, LayoutDashboard, Menu } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { LogoButton } from "./LogoButton";
 import { signOut } from "@/lib/auth-bridge";
+import { useHeaderBadges, formatBadge } from "@/lib/header-badges";
 import { ROLES, ROLE_ORDER, type RoleConfig, type RoleKey } from "@/lib/roles";
 
-export function TopBar({ role, onSwitchRole, onOpenAIChat, onOpenModule }: { role: RoleConfig; onSwitchRole: (r: RoleKey) => void; onOpenAIChat?: () => void; onOpenModule?: (k: string) => void }) {
+export function TopBar({ role, onSwitchRole, onOpenAIChat, onOpenModule, onOpenMenu }: { role: RoleConfig; onSwitchRole: (r: RoleKey) => void; onOpenAIChat?: () => void; onOpenModule?: (k: string) => void; onOpenMenu?: () => void }) {
+  const badges = useHeaderBadges();
   return (
-    <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-border bg-background/80 backdrop-blur px-4 lg:px-6 h-16">
-      <LogoButton />
+    <header className="sticky top-0 z-30 flex h-14 items-center gap-2.5 border-b border-border bg-background/75 px-3 backdrop-blur-xl lg:px-5">
+      <button
+        onClick={onOpenMenu}
+        aria-label="Open menu"
+        className="icon3d grid h-9 w-9 shrink-0 place-items-center rounded-lg lg:hidden"
+      >
+        <Menu className="h-4 w-4" />
+      </button>
+      <div className="lg:hidden">
+        <LogoButton />
+      </div>
+
 
       {/* Marketplace quick return */}
       <button className="hidden md:inline-flex items-center gap-2 rounded-lg bg-surface px-3 py-2 text-xs font-medium text-foreground/90 hover:bg-surface-2 transition border border-border">
@@ -30,7 +42,7 @@ export function TopBar({ role, onSwitchRole, onOpenAIChat, onOpenModule }: { rol
         <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <input
           placeholder="Search products, orders, users, licenses…"
-          className="w-full rounded-xl bg-surface pl-10 pr-20 py-2.5 text-sm placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-ring border border-border"
+          className="w-full rounded-xl bg-surface pl-10 pr-20 py-2 text-sm placeholder:text-muted-foreground outline-none focus:ring-2 focus:ring-ring border border-border"
         />
         <kbd className="absolute right-3 top-1/2 -translate-y-1/2 rounded bg-surface-2 px-1.5 py-0.5 text-[10px] text-muted-foreground border border-border">⌘K</kbd>
       </div>
@@ -80,9 +92,9 @@ export function TopBar({ role, onSwitchRole, onOpenAIChat, onOpenModule }: { rol
           <IconBtn icon={QrCode} title="Referral QR Code" />
         </>
       )}
-      <IconBtn icon={Award} title="Achievement Badges" />
-      <IconBtn icon={MessageSquare} title="Messages" />
-      <IconBtn icon={Bell} title="Notifications" />
+      <IconBtn icon={Award} title="Achievement Badges" badge={badges.approvals} />
+      <IconBtn icon={MessageSquare} title="Messages" badge={badges.messages} />
+      <IconBtn icon={Bell} title="Notifications" badge={badges.notifications} />
 
       <ProfileMenu role={role} onSwitchRole={onSwitchRole} />
 
@@ -213,10 +225,15 @@ function SelectChip({ label, options }: { label: string; options: string[] }) {
   );
 }
 
-function IconBtn({ icon: Icon, title }: { icon: any; title?: string }) {
+function IconBtn({ icon: Icon, title, badge, onClick }: { icon: any; title?: string; badge?: number; onClick?: () => void }) {
   return (
-    <button title={title} className="relative grid h-9 w-9 place-items-center rounded-lg bg-surface hover:bg-surface-2 border border-border transition">
+    <button onClick={onClick} title={title} className="icon3d relative grid h-9 w-9 place-items-center rounded-lg transition">
       <Icon className="h-4 w-4" />
+      {!!badge && badge > 0 && (
+        <span className="absolute -right-1 -top-1 grid min-w-[16px] place-items-center rounded-full bg-primary px-1 text-[9px] font-bold leading-4 text-primary-foreground shadow-glow">
+          {formatBadge(badge)}
+        </span>
+      )}
     </button>
   );
 }

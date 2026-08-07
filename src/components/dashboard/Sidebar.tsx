@@ -1,4 +1,8 @@
-import { Home, Compass, Layers, FolderOpen, Settings, LifeBuoy, LogOut, Sparkles, Calculator } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import {
+  Home, Compass, Layers, FolderOpen, Settings, LifeBuoy, LogOut, Sparkles, Calculator,
+  ChevronDown, PanelLeftClose, PanelLeftOpen, Search, X,
+} from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
 import logoAsset from "@/assets/softwarevala-logo-round-v2.jpg.asset.json";
 import type { RoleConfig } from "@/lib/roles";
@@ -6,14 +10,52 @@ import { signOut } from "@/lib/auth-bridge";
 import { cn } from "@/lib/utils";
 import { RESELLER_CENTER_ORDER, RESELLER_CENTERS } from "@/lib/reseller-extras";
 
+const COLLAPSE_KEY = "sv:dash:sidebar:collapsed";
+
+export function useDashboardSidebarState() {
+  const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    try { setCollapsed(localStorage.getItem(COLLAPSE_KEY) === "1"); } catch { /* ignore */ }
+  }, []);
+
+  const toggleCollapsed = () =>
+    setCollapsed((v) => {
+      const next = !v;
+      try { localStorage.setItem(COLLAPSE_KEY, next ? "1" : "0"); } catch { /* ignore */ }
+      return next;
+    });
+
+  return { collapsed, toggleCollapsed, mobileOpen, setMobileOpen };
+}
+
+type Item = {
+  key: string | null;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+  accent?: boolean;
+  onClick?: () => void;
+};
+
 type Props = {
   role: RoleConfig;
   activeModule: string | null;
   onSelectModule: (key: string | null) => void;
+  collapsed?: boolean;
+  onToggleCollapsed?: () => void;
+  mobileOpen?: boolean;
+  onCloseMobile?: () => void;
 };
 
-export function Sidebar({ role, activeModule, onSelectModule }: Props) {
+export function Sidebar({
+  role, activeModule, onSelectModule,
+  collapsed = false, onToggleCollapsed, mobileOpen = false, onCloseMobile,
+}: Props) {
   const navigate = useNavigate();
+  const [query, setQuery] = useState("");
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
+
   async function handleLogout() {
     await signOut();
     navigate({ to: "/", replace: true });
@@ -21,115 +63,197 @@ export function Sidebar({ role, activeModule, onSelectModule }: Props) {
 
   const isReseller = role.key === "reseller";
 
-  return (
-    <aside className="hidden lg:flex w-64 shrink-0 flex-col bg-sidebar text-sidebar-foreground border-r border-border">
-      <div className="px-5 pt-5 pb-4 border-b border-border">
-        <div className="flex items-center gap-2.5">
-          <img
-            src={logoAsset.url}
-            alt="Software Vala"
-            className="h-10 w-10 rounded-full object-cover ring-2 ring-[oklch(0.45_0.2_260)]/60 shadow-sm"
-          />
-          <div className="min-w-0">
-            <div className="text-sm font-bold tracking-tight leading-tight truncate">
-              Software Vala<span className="text-[oklch(0.55_0.22_25)]">™</span>
-            </div>
-            <div className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground truncate">
-              {role.title}
-            </div>
-          </div>
-        </div>
-      </div>
+  const primary: Item[] = [
+    { key: null, label: "Dashboard", icon: Home },
+    ...(isReseller ? [{ key: "pricing", label: "Pricing Engine", icon: Calculator, accent: true }] : []),
+    { key: "ai-chat", label: "AI Chat", icon: Sparkles, accent: true },
+    { key: "__explore", label: "Explore", icon: Compass },
+    { key: "__marketplace", label: "Marketplace", icon: Layers },
+    { key: "__library", label: "Library", icon: FolderOpen },
+  ];
 
-      <nav className="flex-1 overflow-y-auto scrollbar-thin px-3 py-4 space-y-6">
-        <Section title="Menu">
-          <NavItem icon={Home} label="Dashboard" active={activeModule === null} onClick={() => onSelectModule(null)} />
-          {isReseller && (
-            <NavItem icon={Calculator} label="Pricing Engine" active={activeModule === "pricing"} onClick={() => onSelectModule("pricing")} accent />
-          )}
-          <NavItem icon={Sparkles} label="AI Chat" active={activeModule === "ai-chat"} onClick={() => onSelectModule("ai-chat")} accent />
-          <NavItem icon={Compass} label="Explore" />
-          <NavItem icon={Layers} label="Marketplace" />
-          <NavItem icon={FolderOpen} label="Library" />
-        </Section>
+  const groups: { label: string; items: Item[] }[] = useMemo(() => {
+    const list: { label: string; items: Item[] }[] = [
+      {
+        label: `${role.name} Modules`,
+        items: role.modules.map((m) => ({ key: m.key, label: m.label, icon: m.icon })),
+      },
+    ];
+    if (isReseller) {
+      list.push({
+        label: "Reseller Centers",
+        items: RESELLER_CENTER_ORDER.map((k) => ({
+          key: `center:${k}`,
+          label: RESELLER_CENTERS[k].label,
+          icon: RESELLER_CENTERS[k].icon,
+        })),
+      });
+    }
+    return list;
+  }, [role, isReseller]);
 
-        <Section title={`${role.name} Modules`}>
-          {role.modules.map((m) => (
-            <NavItem
-              key={m.key}
-              icon={m.icon}
-              label={m.label}
-              active={activeModule === m.key}
-              onClick={() => onSelectModule(m.key)}
-            />
-          ))}
-        </Section>
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return null;
+    return groups
+      .map((g) => ({ ...g, items: g.items.filter((i) => i.label.toLowerCase().includes(q)) }))
+      .filter((g) => g.items.length > 0);
+  }, [query, groups]);
 
-        {isReseller && (
-          <Section title="Reseller Centers">
-            {RESELLER_CENTER_ORDER.map((k) => {
-              const c = RESELLER_CENTERS[k];
-              const key = `center:${k}`;
-              return (
-                <NavItem
-                  key={k}
-                  icon={c.icon}
-                  label={c.label}
-                  active={activeModule === key}
-                  onClick={() => onSelectModule(key)}
-                />
-              );
-            })}
-          </Section>
+  const groupOpen = (label: string, items: Item[]) =>
+    openGroups[label] ?? items.some((i) => i.key === activeModule) ?? true;
+
+  const bottom: Item[] = [
+    { key: "__settings", label: "Settings", icon: Settings },
+    { key: "__support", label: "Support", icon: LifeBuoy },
+    { key: "__logout", label: "Logout", icon: LogOut, onClick: handleLogout },
+  ];
+
+  const ItemLink = ({ item }: { item: Item }) => {
+    const selectable = item.key === null || !item.key.startsWith("__");
+    const active = selectable && activeModule === item.key;
+    return (
+      <button
+        type="button"
+        title={item.label}
+        onClick={() => {
+          if (item.onClick) return item.onClick();
+          if (selectable) onSelectModule(item.key);
+          onCloseMobile?.();
+        }}
+        className={cn(
+          "group/item relative flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm transition-colors duration-150",
+          collapsed && "justify-center px-0",
+          active
+            ? "bg-primary/18 font-medium text-foreground"
+            : item.accent
+              ? "text-foreground/90 hover:bg-primary/12"
+              : "text-muted-foreground hover:bg-white/[0.04] hover:text-foreground",
         )}
+      >
+        {active && <span className="absolute left-0 top-1.5 bottom-1.5 w-[2px] rounded-full bg-primary" />}
+        <item.icon className="h-4 w-4 shrink-0" />
+        {!collapsed && <span className="truncate text-left">{item.label}</span>}
+      </button>
+    );
+  };
 
-        <Section title="Account">
-          <NavItem icon={Settings} label="Settings" />
-          <NavItem icon={LifeBuoy} label="Support" />
-          <NavItem icon={LogOut} label="Logout" onClick={handleLogout} />
-        </Section>
-      </nav>
-
-      <div className="m-3 rounded-xl bg-gradient-brand p-4 text-brand-foreground shadow-glow">
-        <div className="text-xs uppercase tracking-wider opacity-80">Upgrade</div>
-        <div className="mt-1 font-semibold">Go Pro</div>
-        <p className="mt-1 text-xs opacity-80">Unlock advanced analytics & AI tools.</p>
-        <button className="mt-3 w-full rounded-lg bg-white/15 hover:bg-white/25 transition text-xs font-medium py-2">
-          Upgrade now
+  const content = (
+    <div className="flex h-full flex-col">
+      <div className={cn("flex h-16 shrink-0 items-center gap-2 border-b border-border px-3", collapsed && "justify-center px-0")}>
+        <button
+          type="button"
+          onClick={() => { onSelectModule(null); onCloseMobile?.(); }}
+          className="flex min-w-0 items-center gap-2 text-left"
+        >
+          <img src={logoAsset.url} alt="Software Vala" className="h-9 w-9 shrink-0 rounded-full object-cover ring-2 ring-primary/40" />
+          {!collapsed && (
+            <span className="min-w-0">
+              <span className="block truncate text-sm font-semibold tracking-tight">Software Vala</span>
+              <span className="block truncate text-[10px] uppercase tracking-[0.18em] text-muted-foreground">{role.title}</span>
+            </span>
+          )}
+        </button>
+        {!collapsed && onToggleCollapsed && (
+          <button
+            onClick={onToggleCollapsed}
+            className="ml-auto hidden h-8 w-8 place-items-center rounded-lg border border-border text-muted-foreground transition-colors hover:text-foreground lg:grid"
+            aria-label="Collapse sidebar"
+          >
+            <PanelLeftClose className="h-4 w-4" />
+          </button>
+        )}
+        <button
+          onClick={onCloseMobile}
+          className="ml-auto grid h-8 w-8 place-items-center rounded-lg border border-border text-muted-foreground lg:hidden"
+          aria-label="Close menu"
+        >
+          <X className="h-4 w-4" />
         </button>
       </div>
-    </aside>
-  );
-}
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <div className="px-3 pb-2 text-[10px] font-semibold tracking-[0.18em] text-muted-foreground uppercase">{title}</div>
-      <div className="space-y-1">{children}</div>
+      {collapsed && onToggleCollapsed && (
+        <button
+          onClick={onToggleCollapsed}
+          className="mx-auto mt-3 hidden h-8 w-8 place-items-center rounded-lg border border-border text-muted-foreground hover:text-foreground lg:grid"
+          aria-label="Expand sidebar"
+        >
+          <PanelLeftOpen className="h-4 w-4" />
+        </button>
+      )}
+
+      {!collapsed && (
+        <div className="shrink-0 px-3 pt-3">
+          <div className="flex items-center gap-2 rounded-lg border border-border bg-surface px-2.5 py-1.5">
+            <Search className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Find a module…"
+              className="w-full bg-transparent text-xs outline-none placeholder:text-muted-foreground"
+            />
+          </div>
+        </div>
+      )}
+
+      <nav className="flex-1 space-y-3 overflow-y-auto px-2 py-3">
+        <div className="space-y-0.5">
+          {primary.map((item) => <ItemLink key={item.label} item={item} />)}
+        </div>
+
+        {(filtered ?? groups).map((group) => {
+          const open = filtered ? true : groupOpen(group.label, group.items);
+          if (collapsed) {
+            return (
+              <div key={group.label} className="space-y-0.5 border-t border-border/60 pt-2">
+                {group.items.map((item) => <ItemLink key={item.label} item={item} />)}
+              </div>
+            );
+          }
+          return (
+            <div key={group.label}>
+              <button
+                onClick={() => setOpenGroups((s) => ({ ...s, [group.label]: !open }))}
+                className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {group.label}
+                <ChevronDown className={cn("h-3.5 w-3.5 transition-transform duration-200", open && "rotate-180")} />
+              </button>
+              {open && (
+                <div className="mt-0.5 space-y-0.5">
+                  {group.items.map((item) => <ItemLink key={item.label} item={item} />)}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </nav>
+
+      <div className="shrink-0 space-y-0.5 border-t border-border px-2 py-2">
+        {bottom.map((item) => <ItemLink key={item.label} item={item} />)}
+      </div>
     </div>
   );
-}
 
-function NavItem({
-  icon: Icon, label, active, onClick, accent,
-}: { icon: any; label: string; active?: boolean; onClick?: () => void; accent?: boolean }) {
   return (
-    <button
-      onClick={onClick}
-      className={cn(
-        "group flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm transition",
-        active
-          ? "bg-brand text-brand-foreground shadow-glow"
-          : accent
-            ? "text-foreground bg-brand/10 hover:bg-brand/20"
-            : "text-sidebar-foreground/80 hover:bg-white/5 hover:text-foreground"
+    <>
+      <aside
+        className={cn(
+          "sticky top-0 hidden h-screen shrink-0 flex-col border-r border-border bg-background/80 backdrop-blur-xl transition-[width] duration-200 lg:flex",
+          collapsed ? "w-[72px]" : "w-[264px]",
+        )}
+      >
+        {content}
+      </aside>
+
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onCloseMobile} />
+          <div className="absolute inset-y-0 left-0 w-[280px] border-r border-border bg-background shadow-2xl">
+            {content}
+          </div>
+        </div>
       )}
-    >
-      <Icon className="h-4 w-4 shrink-0" />
-      <span className="truncate">{label}</span>
-      {accent && !active && <Sparkles className="ml-auto h-3 w-3 text-[oklch(0.78_0.18_290)]" />}
-      {active && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-white" />}
-    </button>
+    </>
   );
 }
