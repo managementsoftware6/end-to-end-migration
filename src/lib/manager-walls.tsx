@@ -134,6 +134,10 @@ export function managerWallConfig(role: ManagerRoleKey, moduleKey: string): Wall
   const money = role === "promise-tracker";
   const fmt = (n: any) => (money ? `₹${Number(n || 0).toLocaleString("en-IN")}` : String(Number(n || 0)));
 
+  const doneStatus = role === "dev-manager" ? "done" : "fulfilled";
+  const activeStatus = role === "dev-manager" ? "in-progress" : "active";
+  const blockStatus = role === "dev-manager" ? "blocked" : "escalated";
+
   return {
     scope,
     entity: mod.label.replace(/s$/, "").toLowerCase(),
@@ -144,44 +148,94 @@ export function managerWallConfig(role: ManagerRoleKey, moduleKey: string): Wall
     icon: mod.icon,
     primaryLabel: `New ${mod.label.replace(/s$/, "")}`,
     seed: makeSeed(role, moduleKey, spec),
+    statusField: "status",
     columns: [
       { key: "id", header: "ID", className: "font-mono text-[11px]" },
-      { key: "title", header: spec.titleLabel, render: (r) => <span className="font-semibold">{r.title}</span> },
-      { key: "owner", header: "Owner" },
+      { key: "title", header: spec.titleLabel, render: (r) => (
+        <div>
+          <div className="font-semibold text-[13px]">{r.title}</div>
+          <div className="text-[11px] text-muted-foreground">{r.owner}</div>
+        </div>
+      ) },
+      { key: "owner", header: "Owner", sortable: true },
       { key: "priority", header: "Priority", render: (r) => <StatusPill value={r.priority} /> },
-      { key: "due_date", header: "Due" },
-      { key: "value", header: spec.valueLabel ?? "Value", align: "right", render: (r) => fmt(r.value) },
+      { key: "due_date", header: "Due", sortable: true },
+      { key: "value", header: spec.valueLabel ?? "Value", align: "right", sortable: true, render: (r) => <span className="font-semibold">{fmt(r.value)}</span> },
       { key: "status", header: "Status", render: (r) => <StatusPill value={r.status} /> },
     ],
     filters: [
       { key: "status", label: "Status", options: spec.statuses },
       { key: "priority", label: "Priority", options: spec.priorities ?? [] },
+      { key: "owner", label: "Owner", options: spec.owners },
+    ],
+    sortOptions: [
+      { key: "due", label: "Due date", compare: (a, b) => String(a.due_date ?? "").localeCompare(String(b.due_date ?? "")) },
+      { key: "value", label: spec.valueLabel ?? "Value", compare: (a, b) => Number(b.value || 0) - Number(a.value || 0) },
+      { key: "owner", label: "Owner", compare: (a, b) => String(a.owner ?? "").localeCompare(String(b.owner ?? "")) },
+      { key: "title", label: spec.titleLabel, compare: (a, b) => String(a.title ?? "").localeCompare(String(b.title ?? "")) },
     ],
     kpis: [
       { label: "Total", icon: ListChecks, compute: (r) => r.length },
-      { label: "Open", icon: ClipboardList, compute: (r) => r.filter((x) => !["done", "fulfilled"].includes(x.status)).length },
-      { label: "Critical", icon: ShieldCheck, compute: (r) => r.filter((x) => x.priority === "critical" || x.priority === "high").length },
+      { label: "Open", icon: Clock, compute: (r) => r.filter((x) => !["done", "fulfilled"].includes(x.status)).length },
+      { label: "Critical", icon: AlertTriangle, compute: (r) => r.filter((x) => x.priority === "critical" || x.priority === "high").length },
       { label: spec.valueLabel ?? "Value", icon: BarChart3, compute: (r) => fmt(r.reduce((s, x) => s + Number(x.value || 0), 0)) },
     ],
     bulkActions: [
-      { key: "close", label: role === "dev-manager" ? "Mark Done" : "Mark Fulfilled", icon: ShieldCheck, patch: { status: role === "dev-manager" ? "done" : "fulfilled" } },
-      { key: "delete", label: "Delete", icon: LifeBuoy, variant: "destructive" },
+      { key: "progress", label: role === "dev-manager" ? "Start" : "Reactivate", icon: PlayCircle, patch: { status: activeStatus } },
+      { key: "close", label: role === "dev-manager" ? "Mark Done" : "Mark Fulfilled", icon: CheckCircle2, patch: { status: doneStatus } },
+      { key: "hold", label: role === "dev-manager" ? "Block" : "Escalate", icon: Pause, patch: { status: blockStatus } },
+      { key: "delete", label: "Delete", icon: Trash2, variant: "destructive",
+        confirmTitle: `Delete selected ${mod.label.toLowerCase()}?`,
+        confirmDescription: "This permanently removes the selected rows from this wall." },
     ],
     rowActions: [
-      { key: "progress", label: role === "dev-manager" ? "Move to In-Progress" : "Mark Delayed", patch: { status: role === "dev-manager" ? "in-progress" : "delayed" } },
-      { key: "escalate", label: role === "dev-manager" ? "Block" : "Escalate", patch: { status: role === "dev-manager" ? "blocked" : "escalated" }, destructive: true },
+      { key: "progress", label: role === "dev-manager" ? "Start Work" : "Reactivate", icon: PlayCircle, patch: { status: activeStatus } },
+      { key: "close", label: role === "dev-manager" ? "Mark Done" : "Mark Fulfilled", icon: CheckCircle2, patch: { status: doneStatus } },
+      { key: "escalate", label: role === "dev-manager" ? "Block" : "Escalate", icon: AlertTriangle, patch: { status: blockStatus }, destructive: true },
     ],
     formFields: [
       { key: "title", label: spec.titleLabel, type: "text", required: true },
       { key: "owner", label: "Owner", type: "select", options: spec.owners },
       { key: "status", label: "Status", type: "select", options: spec.statuses, defaultValue: spec.statuses[0] },
       { key: "priority", label: "Priority", type: "select", options: spec.priorities ?? [], defaultValue: "medium" },
-      { key: "due_date", label: "Due Date (YYYY-MM-DD)", type: "text" },
+      { key: "due_date", label: "Due Date (YYYY-MM-DD)", type: "text", placeholder: "2026-05-14" },
       { key: "value", label: spec.valueLabel ?? "Value", type: "number", defaultValue: 0 },
       { key: "notes", label: "Notes", type: "textarea" },
     ],
-    searchFields: ["id", "title", "owner", "status", "priority"],
+    searchFields: ["id", "title", "owner", "status", "priority", "notes"],
     primaryField: "title",
     subField: "owner",
+    renderDetail: (r) => (
+      <div className="space-y-3 text-[13px]">
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <div className="text-[11px] uppercase tracking-wider text-muted-foreground">Owner</div>
+            <div className="flex items-center gap-1.5 font-medium"><User className="h-3.5 w-3.5" />{r.owner || "—"}</div>
+          </div>
+          <div>
+            <div className="text-[11px] uppercase tracking-wider text-muted-foreground">Due</div>
+            <div className="font-medium">{r.due_date || "—"}</div>
+          </div>
+          <div>
+            <div className="text-[11px] uppercase tracking-wider text-muted-foreground">Priority</div>
+            <StatusPill value={r.priority} />
+          </div>
+          <div>
+            <div className="text-[11px] uppercase tracking-wider text-muted-foreground">Status</div>
+            <StatusPill value={r.status} />
+          </div>
+          <div>
+            <div className="text-[11px] uppercase tracking-wider text-muted-foreground">{spec.valueLabel ?? "Value"}</div>
+            <div className="font-semibold">{fmt(r.value)}</div>
+          </div>
+        </div>
+        {r.notes ? (
+          <div>
+            <div className="text-[11px] uppercase tracking-wider text-muted-foreground">Notes</div>
+            <p className="text-muted-foreground">{r.notes}</p>
+          </div>
+        ) : null}
+      </div>
+    ),
   };
 }
