@@ -6,6 +6,7 @@ import { StatusPill } from "@/components/wall/GenericWall";
 import {
   LayoutDashboard, Users2, ClipboardList, Wallet, ShieldCheck, BarChart3,
   ListChecks, Layers, Gavel, LifeBuoy, Sparkles,
+  Trash2, CheckCircle2, PlayCircle, AlertTriangle, Clock, Pause, User,
 } from "lucide-react";
 
 export type ManagerRoleKey = Extract<RoleKey, "dev-manager" | "promise-tracker">;
