@@ -213,10 +213,15 @@ function SelectChip({ label, options }: { label: string; options: string[] }) {
   );
 }
 
-function IconBtn({ icon: Icon, title }: { icon: any; title?: string }) {
+function IconBtn({ icon: Icon, title, badge, onClick }: { icon: any; title?: string; badge?: number; onClick?: () => void }) {
   return (
-    <button title={title} className="relative grid h-9 w-9 place-items-center rounded-lg bg-surface hover:bg-surface-2 border border-border transition">
+    <button onClick={onClick} title={title} className="icon3d relative grid h-9 w-9 place-items-center rounded-lg transition">
       <Icon className="h-4 w-4" />
+      {!!badge && badge > 0 && (
+        <span className="absolute -right-1 -top-1 grid min-w-[16px] place-items-center rounded-full bg-primary px-1 text-[9px] font-bold leading-4 text-primary-foreground shadow-glow">
+          {formatBadge(badge)}
+        </span>
+      )}
     </button>
   );
 }
