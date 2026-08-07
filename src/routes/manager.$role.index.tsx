@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { WallHeader } from "@/components/wall/Shell";
 import { KPI, SectionCard } from "@/components/wall/Empty";
-import { isManagerRole, managerBase } from "@/lib/manager-walls";
+import { isManagerRole } from "@/lib/manager-walls";
 import { ROLES } from "@/lib/roles";
 
 export const Route = createFileRoute("/manager/$role/")({
@@ -27,7 +27,6 @@ function ManagerHome() {
   const { role } = Route.useParams();
   if (!isManagerRole(role)) return null;
   const cfg = ROLES[role];
-  const base = managerBase(role);
 
   return (
     <div className="space-y-6">
@@ -53,7 +52,8 @@ function ManagerHome() {
           {cfg.modules.map((m) => (
             <Link
               key={m.key}
-              to={`${base}/${m.key}`}
+              to="/manager/$role/$module"
+              params={{ role, module: m.key }}
               className="flex items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2.5 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
             >
               <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-primary-soft text-primary">
