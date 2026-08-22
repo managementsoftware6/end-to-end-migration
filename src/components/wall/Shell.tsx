@@ -16,58 +16,8 @@ import { WallBrandProvider, useWallBrand, RESELLER_BRAND, type WallBrand } from 
 export { NAV, isGroup };
 export type { WallNavItem, WallNavGroup };
 
-function NavDropdown({ group }: { group: WallNavGroupNode }) {
 
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const active = group.items.some((i) => pathname === i.to || pathname.startsWith(i.to + "/"));
 
-  useEffect(() => {
-    const onDoc = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("mousedown", onDoc);
-    return () => document.removeEventListener("mousedown", onDoc);
-  }, []);
-
-  const Icon = group.icon;
-  return (
-    <div ref={ref} className="relative">
-      <button
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        title={group.label}
-        className={`inline-flex h-9 items-center gap-1.5 rounded-md px-2 text-[12.5px] font-semibold transition-colors ${
-          active ? "bg-primary-soft text-primary" : "text-foreground/80 hover:bg-accent hover:text-accent-foreground"
-        }`}
-      >
-        <Icon className="h-4 w-4 shrink-0" />
-        <span className="hidden lg:inline">{group.label}</span>
-        <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
-      </button>
-      {open && (
-        <div className="absolute left-0 top-full z-50 mt-1 min-w-[220px] overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-lg">
-          {group.items.map((item) => {
-            const ItemIcon = item.icon;
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                onClick={() => setOpen(false)}
-                activeProps={{ className: "bg-primary-soft text-primary" }}
-                className="flex items-center gap-2.5 px-3 py-2.5 text-sm font-medium hover:bg-accent hover:text-accent-foreground"
-              >
-                <ItemIcon className="h-4 w-4 text-muted-foreground" />
-                {item.label}
-              </Link>
-            );
-          })}
-        </div>
-      )}
-    </div>
-  );
-}
 
 export function TopBar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -76,7 +26,7 @@ export function TopBar() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-        <div className="mx-auto flex h-16 max-w-[1600px] items-center gap-2 px-4 sm:px-6">
+        <div className="mx-auto flex h-14 max-w-[1600px] items-center gap-2 px-3 sm:h-16 sm:px-6">
           <button
             type="button"
             aria-label="Open menu"
@@ -86,35 +36,15 @@ export function TopBar() {
             <Menu className="h-4 w-4" />
           </button>
 
-          <Link to={brand.home} className="mr-2 flex shrink-0 items-center gap-2 lg:hidden">
-            <img src={logoAsset.url} alt="Software Vala" className="h-8 w-8 rounded-full object-cover ring-2 ring-primary/40" />
-            <div className="hidden xl:block">
-              <div className="text-[13px] font-bold leading-tight">Software Vala</div>
-              <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{brand.product}</div>
-            </div>
+          <Link to={brand.home} className="flex min-w-0 shrink items-center gap-2 lg:hidden">
+            <img src={logoAsset.url} alt="Software Vala" className="h-8 w-8 shrink-0 rounded-full object-cover ring-2 ring-primary/40" />
+            <span className="hidden min-w-0 sm:block">
+              <span className="block truncate text-[13px] font-bold leading-tight">Software Vala</span>
+              <span className="block truncate text-[10px] uppercase tracking-wider text-muted-foreground">{brand.product}</span>
+            </span>
           </Link>
 
-          <nav className="ml-1 hidden min-w-0 flex-1 items-center gap-0.5 overflow-x-auto md:flex lg:hidden">
-            {NAV.map((n) =>
-              isGroup(n) ? (
-                <NavDropdown key={n.label} group={n} />
-              ) : (
-                <Link
-                  key={n.to}
-                  to={n.to}
-                  activeOptions={{ exact: n.to === brand.home }}
-                  activeProps={{ className: "bg-primary-soft text-primary" }}
-                  title={n.label}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-md px-2 text-[12.5px] font-semibold text-foreground/80 transition-colors hover:bg-accent hover:text-accent-foreground"
-                >
-                  <n.icon className="h-4 w-4 shrink-0" />
-                  <span className="hidden lg:inline">{n.label}</span>
-                </Link>
-              ),
-            )}
-          </nav>
-
-          <div className="ml-auto flex items-center gap-1.5 md:ml-0">
+          <div className="ml-auto flex shrink-0 items-center gap-1.5">
             <GlobalSearch />
             <LocalePills />
             <Link
@@ -136,6 +66,7 @@ export function TopBar() {
           </div>
         </div>
       </header>
+
 
       {/* Rendered as a sibling of <header> — the header uses backdrop-filter,
           which creates a containing block for descendants and would trap the
