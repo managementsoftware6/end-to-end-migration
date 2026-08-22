@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { ChevronDown, PanelLeftClose, PanelLeftOpen, Search, Crown } from "lucide-react";
+import { ChevronDown, PanelLeftClose, PanelLeftOpen, Search } from "lucide-react";
+import logoAsset from "@/assets/softwarevala-logo-round-v2.jpg.asset.json";
 import { cn } from "@/lib/utils";
 import { type WallNavItem, type WallNavGroup } from "./nav";
 import { useWallBrand } from "./brand";
