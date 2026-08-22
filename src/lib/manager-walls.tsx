@@ -67,6 +67,15 @@ export function managerBrand(role: ManagerRoleKey): WallBrand {
     product: role === "dev-manager" ? "Developer Manager" : "Promise Tracker",
     home: managerBase(role),
     nav: managerNav(role),
+    gradient:
+      role === "dev-manager"
+        ? "linear-gradient(120deg, oklch(0.28 0.08 290) 0%, oklch(0.32 0.18 280) 55%, oklch(0.42 0.22 310) 100%)"
+        : "linear-gradient(120deg, oklch(0.26 0.06 175) 0%, oklch(0.3 0.14 165) 55%, oklch(0.38 0.18 155) 100%)",
+    accent: role === "dev-manager" ? "oklch(0.75 0.2 300)" : "oklch(0.78 0.16 165)",
+    tagline:
+      role === "dev-manager"
+        ? "Delivery pipeline, sprints, releases and engineering throughput."
+        : "Commitments, delays and escalations tracked promise by promise.",
   };
 }
 
