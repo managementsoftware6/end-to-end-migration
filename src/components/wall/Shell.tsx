@@ -7,6 +7,7 @@ import {
 import { toast } from "sonner";
 import { SubBar } from "./SubBar";
 import { AppSidebar, useSidebarState } from "./AppSidebar";
+import { WallBanner } from "./WallBanner";
 import { NAV, isGroup, type WallNavItem, type WallNavGroup, type WallNavGroupNode } from "./nav";
 import { useSearchEntries, requestOpen, type SearchEntry } from "@/lib/searchIndex";
 import { WallBrandProvider, useWallBrand, RESELLER_BRAND, type WallBrand } from "./brand";
