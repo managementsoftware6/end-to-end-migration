@@ -5,6 +5,7 @@ import {
   Sun, Moon, LifeBuoy, CheckCheck, Hash, Menu, X,
 } from "lucide-react";
 import { toast } from "sonner";
+import logoAsset from "@/assets/softwarevala-logo-round-v2.jpg.asset.json";
 import { SubBar } from "./SubBar";
 import { AppSidebar, useSidebarState } from "./AppSidebar";
 import { WallBanner } from "./WallBanner";
@@ -86,9 +87,7 @@ export function TopBar() {
           </button>
 
           <Link to={brand.home} className="mr-2 flex shrink-0 items-center gap-2 lg:hidden">
-            <span className="grid h-8 w-8 place-items-center rounded-md bg-primary text-primary-foreground shadow-sm">
-              <Crown className="h-4 w-4" />
-            </span>
+            <img src={logoAsset.url} alt="Software Vala" className="h-8 w-8 rounded-full object-cover ring-2 ring-primary/40" />
             <div className="hidden xl:block">
               <div className="text-[13px] font-bold leading-tight">Software Vala</div>
               <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{brand.product}</div>
@@ -175,9 +174,7 @@ function MobileNavDrawer({ open, onClose }: { open: boolean; onClose: () => void
       >
         <div className="flex items-center justify-between border-b border-border px-4 py-3">
           <div className="flex items-center gap-2">
-            <span className="grid h-8 w-8 place-items-center rounded-md bg-primary text-primary-foreground">
-              <Crown className="h-4 w-4" />
-            </span>
+            <img src={logoAsset.url} alt="Software Vala" className="h-8 w-8 rounded-full object-cover ring-2 ring-primary/40" />
             <div>
               <div className="text-[13px] font-bold leading-tight">Software Vala</div>
               <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{brand.product}</div>
