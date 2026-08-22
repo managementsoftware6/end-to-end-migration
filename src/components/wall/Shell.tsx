@@ -16,58 +16,8 @@ import { WallBrandProvider, useWallBrand, RESELLER_BRAND, type WallBrand } from 
 export { NAV, isGroup };
 export type { WallNavItem, WallNavGroup };
 
-function NavDropdown({ group }: { group: WallNavGroupNode }) {
 
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const active = group.items.some((i) => pathname === i.to || pathname.startsWith(i.to + "/"));
 
-  useEffect(() => {
-    const onDoc = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener("mousedown", onDoc);
-    return () => document.removeEventListener("mousedown", onDoc);
-  }, []);
-
-  const Icon = group.icon;
-  return (
-    <div ref={ref} className="relative">
-      <button
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        title={group.label}
-        className={`inline-flex h-9 items-center gap-1.5 rounded-md px-2 text-[12.5px] font-semibold transition-colors ${
-          active ? "bg-primary-soft text-primary" : "text-foreground/80 hover:bg-accent hover:text-accent-foreground"
-        }`}
-      >
-        <Icon className="h-4 w-4 shrink-0" />
-        <span className="hidden lg:inline">{group.label}</span>
-        <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
-      </button>
-      {open && (
-        <div className="absolute left-0 top-full z-50 mt-1 min-w-[220px] overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-lg">
-          {group.items.map((item) => {
-            const ItemIcon = item.icon;
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                onClick={() => setOpen(false)}
-                activeProps={{ className: "bg-primary-soft text-primary" }}
-                className="flex items-center gap-2.5 px-3 py-2.5 text-sm font-medium hover:bg-accent hover:text-accent-foreground"
-              >
-                <ItemIcon className="h-4 w-4 text-muted-foreground" />
-                {item.label}
-              </Link>
-            );
-          })}
-        </div>
-      )}
-    </div>
-  );
-}
 
 export function TopBar() {
   const [mobileOpen, setMobileOpen] = useState(false);
