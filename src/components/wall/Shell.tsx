@@ -5,8 +5,10 @@ import {
   Sun, Moon, LifeBuoy, CheckCheck, Hash, Menu, X,
 } from "lucide-react";
 import { toast } from "sonner";
+import logoAsset from "@/assets/softwarevala-logo-round-v2.jpg.asset.json";
 import { SubBar } from "./SubBar";
 import { AppSidebar, useSidebarState } from "./AppSidebar";
+import { WallBanner } from "./WallBanner";
 import { NAV, isGroup, type WallNavItem, type WallNavGroup, type WallNavGroupNode } from "./nav";
 import { useSearchEntries, requestOpen, type SearchEntry } from "@/lib/searchIndex";
 import { WallBrandProvider, useWallBrand, RESELLER_BRAND, type WallBrand } from "./brand";
@@ -85,9 +87,7 @@ export function TopBar() {
           </button>
 
           <Link to={brand.home} className="mr-2 flex shrink-0 items-center gap-2 lg:hidden">
-            <span className="grid h-8 w-8 place-items-center rounded-md bg-primary text-primary-foreground shadow-sm">
-              <Crown className="h-4 w-4" />
-            </span>
+            <img src={logoAsset.url} alt="Software Vala" className="h-8 w-8 rounded-full object-cover ring-2 ring-primary/40" />
             <div className="hidden xl:block">
               <div className="text-[13px] font-bold leading-tight">Software Vala</div>
               <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{brand.product}</div>
@@ -174,9 +174,7 @@ function MobileNavDrawer({ open, onClose }: { open: boolean; onClose: () => void
       >
         <div className="flex items-center justify-between border-b border-border px-4 py-3">
           <div className="flex items-center gap-2">
-            <span className="grid h-8 w-8 place-items-center rounded-md bg-primary text-primary-foreground">
-              <Crown className="h-4 w-4" />
-            </span>
+            <img src={logoAsset.url} alt="Software Vala" className="h-8 w-8 rounded-full object-cover ring-2 ring-primary/40" />
             <div>
               <div className="text-[13px] font-bold leading-tight">Software Vala</div>
               <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{brand.product}</div>
@@ -256,7 +254,10 @@ function WallShellInner({ children }: { children: ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar />
         <SubBar />
-        <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</main>
+        <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+          <WallBanner />
+          {children}
+        </main>
       </div>
     </div>
   );

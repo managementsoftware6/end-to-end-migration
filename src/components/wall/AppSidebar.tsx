@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { ChevronDown, PanelLeftClose, PanelLeftOpen, Search, Crown } from "lucide-react";
+import { ChevronDown, PanelLeftClose, PanelLeftOpen, Search } from "lucide-react";
+import logoAsset from "@/assets/softwarevala-logo-round-v2.jpg.asset.json";
 import { cn } from "@/lib/utils";
 import { type WallNavItem, type WallNavGroup } from "./nav";
 import { useWallBrand } from "./brand";
@@ -86,9 +87,11 @@ export function AppSidebar({
     >
       <div className={cn("flex h-16 shrink-0 items-center gap-2 border-b border-border px-3", collapsed && "justify-center px-0")}>
         <Link to={brand.home} className="flex min-w-0 items-center gap-2">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-primary to-primary-glow font-bold text-primary-foreground">
-            <Crown className="h-4 w-4" />
-          </span>
+          <img
+            src={logoAsset.url}
+            alt="Software Vala"
+            className="h-9 w-9 shrink-0 rounded-full object-cover ring-2 ring-primary/40"
+          />
           {!collapsed && (
             <span className="min-w-0">
               <span className="block truncate text-sm font-semibold tracking-tight">Software Vala</span>
