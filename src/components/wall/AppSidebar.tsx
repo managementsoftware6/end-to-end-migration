@@ -5,6 +5,8 @@ import logoAsset from "@/assets/softwarevala-logo-round-v2.jpg.asset.json";
 import { cn } from "@/lib/utils";
 import { type WallNavItem, type WallNavGroup } from "./nav";
 import { useWallBrand } from "./brand";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { Button } from "@/components/ui/button";
 
 const COLLAPSE_KEY = "sv:sidebar:collapsed";
 
@@ -38,8 +40,16 @@ function split(NAV: WallNavGroup[]) {
 }
 
 export function AppSidebar({
-  collapsed, onToggleCollapsed,
-}: { collapsed: boolean; onToggleCollapsed: () => void }) {
+  collapsed: desktopCollapsed, onToggleCollapsed, mobileOpen = false, onCloseMobile,
+}: { collapsed: boolean; onToggleCollapsed: () => void; mobileOpen?: boolean; onCloseMobile?: () => void }) {
+  const collapsed = mobileOpen ? false : desktopCollapsed;
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => { if (desktop.matches && mobileOpen) onCloseMobile?.(); };
+    closeOnDesktop();
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, [mobileOpen, onCloseMobile]);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [query, setQuery] = useState("");
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
@@ -64,6 +74,7 @@ export function AppSidebar({
   const ItemLink = ({ item }: { item: WallNavItem }) => (
     <Link
       to={item.to}
+      onClick={onCloseMobile}
       title={collapsed ? item.label : undefined}
       className={cn(
         "group/item flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm transition-all duration-200",
@@ -78,13 +89,8 @@ export function AppSidebar({
     </Link>
   );
 
-  return (
-    <aside
-      className={cn(
-        "sticky top-0 hidden h-screen shrink-0 flex-col border-r border-border bg-background/80 backdrop-blur-xl transition-[width] duration-200 lg:flex",
-        collapsed ? "w-[72px]" : "w-[264px]",
-      )}
-    >
+  const content = (
+    <div className="flex h-full min-h-0 flex-col">
       <div className={cn("flex h-16 shrink-0 items-center gap-2 border-b border-border px-3", collapsed && "justify-center px-0")}>
         <Link to={brand.home} className="flex min-w-0 items-center gap-2">
           <img
@@ -100,24 +106,24 @@ export function AppSidebar({
           )}
         </Link>
         {!collapsed && (
-          <button
+          <Button variant="ghost" size="icon"
             onClick={onToggleCollapsed}
-            className="ml-auto grid h-8 w-8 place-items-center rounded-lg border border-border text-muted-foreground transition-colors hover:text-foreground"
+            className="ml-auto hidden h-8 w-8 shrink-0 place-items-center rounded-lg border border-border text-muted-foreground transition-colors hover:text-foreground lg:grid"
             aria-label="Collapse sidebar"
           >
             <PanelLeftClose className="h-4 w-4" />
-          </button>
+          </Button>
         )}
       </div>
 
       {collapsed && (
-        <button
+        <Button variant="ghost" size="icon"
           onClick={onToggleCollapsed}
           className="mx-auto mt-3 grid h-8 w-8 place-items-center rounded-lg border border-border text-muted-foreground hover:text-foreground"
           aria-label="Expand sidebar"
         >
           <PanelLeftOpen className="h-4 w-4" />
-        </button>
+        </Button>
       )}
 
       {!collapsed && (
@@ -128,13 +134,14 @@ export function AppSidebar({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Find a Wall…"
-              className="w-full bg-transparent text-xs outline-none placeholder:text-muted-foreground"
+              aria-label="Find a Wall"
+              className="min-w-0 w-full bg-transparent text-xs outline-none placeholder:text-muted-foreground"
             />
           </div>
         </div>
       )}
 
-      <nav className="flex-1 space-y-3 overflow-y-auto px-2 py-3">
+      <nav className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-2 py-3">
         <div className="space-y-0.5">
           {primary.map((item) => <ItemLink key={item.to} item={item} />)}
         </div>
@@ -150,13 +157,14 @@ export function AppSidebar({
           }
           return (
             <div key={group.label}>
-              <button
+              <Button variant="ghost"
+                aria-expanded={open}
                 onClick={() => setOpenGroups((s) => ({ ...s, [group.label]: !open }))}
                 className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground"
               >
                 {group.label}
                 <ChevronDown className={cn("h-3.5 w-3.5 transition-transform duration-200", open && "rotate-180")} />
-              </button>
+              </Button>
               {open && (
                 <div className="mt-0.5 space-y-0.5">
                   {group.items.map((item) => <ItemLink key={item.to} item={item} />)}
@@ -166,6 +174,15 @@ export function AppSidebar({
           );
         })}
       </nav>
-    </aside>
+    </div>
   );
+  return <>
+    <aside className={cn("sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-border bg-background/80 backdrop-blur-xl transition-[width] duration-200 motion-reduce:transition-none lg:flex", desktopCollapsed ? "w-[72px]" : "w-[264px]")}>{content}</aside>
+    <Sheet open={mobileOpen} onOpenChange={(open) => { if (!open) onCloseMobile?.(); }}>
+      <SheetContent side="left" aria-describedby={undefined} className="wall-scope w-[min(85vw,320px)] max-w-none p-0 motion-reduce:animate-none sm:max-w-[320px]">
+        <SheetTitle className="sr-only">{brand.product} navigation</SheetTitle>
+        {content}
+      </SheetContent>
+    </Sheet>
+  </>;
 }

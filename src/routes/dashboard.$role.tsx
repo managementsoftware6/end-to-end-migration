@@ -64,6 +64,10 @@ export const Route = createFileRoute("/dashboard/$role")({
       meta: [
         { title: cfg ? `${cfg.title} — Software Vala` : "Dashboard — Software Vala" },
         { name: "description", content: cfg ? `${cfg.title}. ${cfg.tagline}.` : "Software Vala workspace." },
+        { property: "og:title", content: cfg ? `${cfg.title} — Software Vala` : "Dashboard — Software Vala" },
+        { property: "og:description", content: cfg ? `${cfg.title}. ${cfg.tagline}.` : "Software Vala workspace." },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
       ],
     };
   },

@@ -6,6 +6,10 @@ export const Route = createFileRoute("/_wall/approvals")({
   head: () => ({ meta: [
     { title: "Approvals — Reseller Manager" },
     { name: "description", content: "Boss-level approval queue with full audit." },
+    { property: "og:title", content: "Approvals — Reseller Manager" },
+    { property: "og:description", content: "Boss-level approval queue with full audit." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ] }),
   component: () => <GenericWall config={config} />,
 });

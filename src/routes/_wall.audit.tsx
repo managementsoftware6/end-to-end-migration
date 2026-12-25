@@ -6,6 +6,10 @@ export const Route = createFileRoute("/_wall/audit")({
   head: () => ({ meta: [
     { title: "Audit — Reseller Manager" },
     { name: "description", content: "Immutable audit trail across the platform." },
+    { property: "og:title", content: "Audit — Reseller Manager" },
+    { property: "og:description", content: "Immutable audit trail across the platform." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ] }),
   component: () => <GenericWall config={config} />,
 });

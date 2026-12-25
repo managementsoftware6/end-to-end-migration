@@ -1,6 +1,7 @@
 import { Search, Bell, MessageSquare, Sparkles, Wallet, Trophy, Zap, ChevronDown, Store, User, Settings, LogOut, Repeat, Check, Plus, Award, Hourglass, Coins, TrendingUp, Link2, QrCode, BadgeCheck, LayoutDashboard, Menu } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 import { LogoButton } from "./LogoButton";
 import { signOut } from "@/lib/auth-bridge";
 import { useHeaderBadges, formatBadge } from "@/lib/header-badges";
@@ -8,22 +9,23 @@ import { ROLES, ROLE_ORDER, type RoleConfig, type RoleKey } from "@/lib/roles";
 
 export function TopBar({ role, onSwitchRole, onOpenAIChat, onOpenModule, onOpenMenu }: { role: RoleConfig; onSwitchRole: (r: RoleKey) => void; onOpenAIChat?: () => void; onOpenModule?: (k: string) => void; onOpenMenu?: () => void }) {
   const badges = useHeaderBadges();
+  const [searchOpen, setSearchOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center gap-2.5 border-b border-border bg-background/75 px-3 backdrop-blur-xl lg:px-5">
-      <button
+    <header className="sticky top-0 z-30 flex min-w-0 h-14 items-center gap-1.5 border-b border-border bg-background/75 px-3 backdrop-blur-xl lg:px-5">
+      <Button variant="ghost" size="icon"
         onClick={onOpenMenu}
         aria-label="Open menu"
         className="icon3d grid h-9 w-9 shrink-0 place-items-center rounded-lg lg:hidden"
       >
         <Menu className="h-4 w-4" />
-      </button>
+      </Button>
       <div className="lg:hidden">
         <LogoButton />
       </div>
 
 
       {/* Marketplace quick return */}
-      <button className="hidden md:inline-flex items-center gap-2 rounded-lg bg-surface px-3 py-2 text-xs font-medium text-foreground/90 hover:bg-surface-2 transition border border-border">
+      <button className="hidden 2xl:inline-flex items-center gap-2 rounded-lg bg-surface px-3 py-2 text-xs font-medium text-foreground/90 hover:bg-surface-2 transition border border-border">
         <Store className="h-3.5 w-3.5" />
         Marketplace
       </button>
@@ -31,14 +33,16 @@ export function TopBar({ role, onSwitchRole, onOpenAIChat, onOpenModule, onOpenM
       {/* Reseller Manager */}
       <Link
         to="/command-center"
-        className="hidden md:inline-flex items-center gap-2 rounded-lg bg-brand/15 px-3 py-2 text-xs font-semibold text-brand hover:bg-brand/25 transition border border-brand/30"
+        className="hidden 2xl:inline-flex items-center gap-2 rounded-lg bg-brand/15 px-3 py-2 text-xs font-semibold text-brand hover:bg-brand/25 transition border border-brand/30"
       >
         <LayoutDashboard className="h-3.5 w-3.5" />
         Reseller Manager
       </Link>
 
+      <Button variant="ghost" size="icon" aria-label="Search" onClick={() => setSearchOpen((open) => !open)} className="ml-auto shrink-0 xl:hidden"><Search /></Button>
+      {searchOpen && <div className="absolute inset-x-0 top-full border-b border-border bg-background p-3 xl:hidden"><input autoFocus aria-label="Search products" placeholder="Search products, orders, users, licenses…" className="h-10 w-full min-w-0 rounded-lg border border-border bg-surface px-3 text-sm" /></div>}
       {/* Search */}
-      <div className="relative flex-1 max-w-2xl">
+      <div className="relative hidden min-w-0 flex-1 max-w-2xl xl:block">
         <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <input
           placeholder="Search products, orders, users, licenses…"
@@ -50,7 +54,7 @@ export function TopBar({ role, onSwitchRole, onOpenAIChat, onOpenModule, onOpenM
       {/* AI Chat */}
       <button
         onClick={onOpenAIChat}
-        className="hidden md:inline-flex items-center gap-2 rounded-lg bg-gradient-brand px-3 py-2 text-xs font-medium text-brand-foreground shadow-glow hover:opacity-95 transition"
+        className="hidden 2xl:inline-flex items-center gap-2 rounded-lg bg-gradient-brand px-3 py-2 text-xs font-medium text-brand-foreground shadow-glow hover:opacity-95 transition"
       >
         <Sparkles className="h-3.5 w-3.5" />
         AI Chat
@@ -88,11 +92,11 @@ export function TopBar({ role, onSwitchRole, onOpenAIChat, onOpenModule, onOpenM
       <QuickCreate role={role} onOpenModule={onOpenModule} />
       {role.key === "reseller" && (
         <>
-          <IconBtn icon={Link2}  title="Referral Link" />
-          <IconBtn icon={QrCode} title="Referral QR Code" />
+          <span className="hidden 2xl:contents"><IconBtn icon={Link2}  title="Referral Link" /></span>
+          <span className="hidden 2xl:contents"><IconBtn icon={QrCode} title="Referral QR Code" /></span>
         </>
       )}
-      <IconBtn icon={Award} title="Achievement Badges" badge={badges.approvals} />
+      <span className="hidden sm:contents"><IconBtn icon={Award} title="Achievement Badges" badge={badges.approvals} /></span>
       <IconBtn icon={MessageSquare} title="Messages" badge={badges.messages} />
       <IconBtn icon={Bell} title="Notifications" badge={badges.notifications} />
 
@@ -209,12 +213,12 @@ function MenuItem({
 }
 
 function Divider() {
-  return <span className="hidden md:block h-6 w-px bg-border" />;
+  return <span className="hidden 2xl:block h-6 w-px bg-border" />;
 }
 
 function SelectChip({ label, options }: { label: string; options: string[] }) {
   return (
-    <div className="hidden md:flex">
+    <div className="hidden 2xl:flex">
       <select
         defaultValue={label}
         className="appearance-none rounded-lg bg-surface border border-border px-2.5 py-2 pr-7 text-xs text-foreground/90 hover:bg-surface-2 transition cursor-pointer"
@@ -227,7 +231,7 @@ function SelectChip({ label, options }: { label: string; options: string[] }) {
 
 function IconBtn({ icon: Icon, title, badge, onClick }: { icon: any; title?: string; badge?: number; onClick?: () => void }) {
   return (
-    <button onClick={onClick} title={title} className="icon3d relative grid h-9 w-9 place-items-center rounded-lg transition">
+    <button onClick={onClick} title={title} aria-label={title} className="icon3d relative grid h-9 w-9 shrink-0 place-items-center rounded-lg transition">
       <Icon className="h-4 w-4" />
       {!!badge && badge > 0 && (
         <span className="absolute -right-1 -top-1 grid min-w-[16px] place-items-center rounded-full bg-primary px-1 text-[9px] font-bold leading-4 text-primary-foreground shadow-glow">
@@ -271,7 +275,7 @@ function QuickCreate({ role, onOpenModule }: { role: RoleConfig; onOpenModule?: 
   }
 
   return (
-    <div ref={ref} className="relative hidden md:block">
+    <div ref={ref} className="relative hidden 2xl:block">
       <button
         onClick={() => setOpen(o => !o)}
         title="Quick Create"
@@ -304,7 +308,7 @@ function StoreSwitcher() {
   }, []);
   const stores = ["Main Store", "Wholesale Store", "B2B Storefront", "+ Add Store"];
   return (
-    <div ref={ref} className="relative hidden lg:block">
+    <div ref={ref} className="relative hidden 2xl:block">
       <button
         onClick={() => setOpen(o => !o)}
         title="Switch Store"
@@ -341,7 +345,7 @@ function Pill({ icon: Icon, label, tone, title }: { icon: any; label: string; to
     success: "text-success",
   } as const;
   return (
-    <div title={title} className="hidden lg:flex items-center gap-1.5 rounded-lg bg-surface border border-border px-2.5 py-1.5 text-xs">
+    <div title={title} className="hidden 2xl:flex items-center gap-1.5 rounded-lg bg-surface border border-border px-2.5 py-1.5 text-xs">
       <Icon className={`h-3.5 w-3.5 ${toneMap[tone]}`} />
       <span className="font-semibold text-foreground/60">{label}</span>
     </div>

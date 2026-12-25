@@ -6,6 +6,10 @@ export const Route = createFileRoute("/_wall/commission")({
   head: () => ({ meta: [
     { title: "Commission — Reseller Manager" },
     { name: "description", content: "Commission rules, ledger and payout cycles." },
+    { property: "og:title", content: "Commission — Reseller Manager" },
+    { property: "og:description", content: "Commission rules, ledger and payout cycles." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ] }),
   component: () => <GenericWall config={config} />,
 });

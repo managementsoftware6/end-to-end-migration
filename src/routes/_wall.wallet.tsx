@@ -6,6 +6,10 @@ export const Route = createFileRoute("/_wall/wallet")({
   head: () => ({ meta: [
     { title: "Wallet — Reseller Manager" },
     { name: "description", content: "Reseller wallet balances, credits, debits and payouts." },
+    { property: "og:title", content: "Wallet — Reseller Manager" },
+    { property: "og:description", content: "Reseller wallet balances, credits, debits and payouts." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ] }),
   component: () => <GenericWall config={config} />,
 });

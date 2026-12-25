@@ -60,7 +60,7 @@ export function WallBanner() {
             <Sparkles className="h-3 w-3 shrink-0" style={{ color: accent }} />
             <span className="truncate">Software Vala · {brand.product}</span>
           </div>
-          <h2 className="mt-1 truncate text-base font-bold tracking-tight text-white sm:text-lg md:text-xl">
+          <h2 className="mt-1 break-words text-base font-bold tracking-tight text-white sm:text-lg md:text-xl">
             {context ? `${brand.product} · ${context}` : brand.product}
           </h2>
           <p className="mt-0.5 truncate text-[11.5px] text-white/70 sm:text-[12.5px]">

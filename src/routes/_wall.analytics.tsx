@@ -11,6 +11,10 @@ export const Route = createFileRoute("/_wall/analytics")({
   head: () => ({ meta: [
     { title: "Analytics — Reseller Manager" },
     { name: "description", content: "Network insights, cohorts and funnels." },
+    { property: "og:title", content: "Analytics — Reseller Manager" },
+    { property: "og:description", content: "Network insights, cohorts and funnels." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ] }),
   component: AnalyticsWall,
 });

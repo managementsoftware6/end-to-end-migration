@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   Home, Compass, Layers, FolderOpen, Settings, LifeBuoy, LogOut, Sparkles, Calculator,
-  ChevronDown, PanelLeftClose, PanelLeftOpen, Search, X,
+  ChevronDown, PanelLeftClose, PanelLeftOpen, Search,
 } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
 import logoAsset from "@/assets/softwarevala-logo-round-v2.jpg.asset.json";
@@ -9,6 +9,7 @@ import type { RoleConfig } from "@/lib/roles";
 import { signOut } from "@/lib/auth-bridge";
 import { cn } from "@/lib/utils";
 import { RESELLER_CENTER_ORDER, RESELLER_CENTERS } from "@/lib/reseller-extras";
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 
 const COLLAPSE_KEY = "sv:dash:sidebar:collapsed";
 
@@ -50,8 +51,16 @@ type Props = {
 
 export function Sidebar({
   role, activeModule, onSelectModule,
-  collapsed = false, onToggleCollapsed, mobileOpen = false, onCloseMobile,
+  collapsed: desktopCollapsed = false, onToggleCollapsed, mobileOpen = false, onCloseMobile,
 }: Props) {
+  const collapsed = mobileOpen ? false : desktopCollapsed;
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => { if (desktop.matches && mobileOpen) onCloseMobile?.(); };
+    closeOnDesktop();
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, [mobileOpen, onCloseMobile]);
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
@@ -163,13 +172,6 @@ export function Sidebar({
             <PanelLeftClose className="h-4 w-4" />
           </button>
         )}
-        <button
-          onClick={onCloseMobile}
-          className="ml-auto grid h-8 w-8 place-items-center rounded-lg border border-border text-muted-foreground lg:hidden"
-          aria-label="Close menu"
-        >
-          <X className="h-4 w-4" />
-        </button>
       </div>
 
       {collapsed && onToggleCollapsed && (
@@ -190,13 +192,14 @@ export function Sidebar({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Find a module…"
-              className="w-full bg-transparent text-xs outline-none placeholder:text-muted-foreground"
+              aria-label="Find a module"
+              className="min-w-0 w-full bg-transparent text-xs outline-none placeholder:text-muted-foreground"
             />
           </div>
         </div>
       )}
 
-      <nav className="flex-1 space-y-3 overflow-y-auto px-2 py-3">
+      <nav className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-2 py-3">
         <div className="space-y-0.5">
           {primary.map((item) => <ItemLink key={item.label} item={item} />)}
         </div>
@@ -213,6 +216,7 @@ export function Sidebar({
           return (
             <div key={group.label}>
               <button
+                 aria-expanded={open}
                 onClick={() => setOpenGroups((s) => ({ ...s, [group.label]: !open }))}
                 className="flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground transition-colors hover:text-foreground"
               >
@@ -239,21 +243,19 @@ export function Sidebar({
     <>
       <aside
         className={cn(
-          "sticky top-0 hidden h-screen shrink-0 flex-col border-r border-border bg-background/80 backdrop-blur-xl transition-[width] duration-200 lg:flex",
-          collapsed ? "w-[72px]" : "w-[264px]",
+          "sticky top-0 hidden h-dvh shrink-0 flex-col border-r border-border bg-background/80 backdrop-blur-xl transition-[width] duration-200 motion-reduce:transition-none lg:flex",
+          desktopCollapsed ? "w-[72px]" : "w-[264px]",
         )}
       >
         {content}
       </aside>
 
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onCloseMobile} />
-          <div className="absolute inset-y-0 left-0 w-[280px] border-r border-border bg-background shadow-2xl">
-            {content}
-          </div>
-        </div>
-      )}
+      <Sheet open={mobileOpen} onOpenChange={(open) => { if (!open) onCloseMobile?.(); }}>
+        <SheetContent side="left" aria-describedby={undefined} className="w-[min(85vw,320px)] max-w-none p-0 motion-reduce:animate-none sm:max-w-[320px]">
+          <SheetTitle className="sr-only">{role.title} navigation</SheetTitle>
+          {content}
+        </SheetContent>
+      </Sheet>
     </>
   );
 }

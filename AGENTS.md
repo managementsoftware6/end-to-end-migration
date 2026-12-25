@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Responsive navigation
+- Reuse each workspace sidebar content in a controlled Sheet below 1024px and an inline sidebar above it; this keeps search, groups and destinations identical while providing focus trapping and scroll locking.

@@ -15,6 +15,10 @@ export const Route = createFileRoute("/_wall/command-center")({
     meta: [
       { title: "Dashboard — Reseller Manager" },
       { name: "description", content: "Boss-level overview of every reseller, KYC, commission, wallet, license, order and support metric." },
+      { property: "og:title", content: "Dashboard — Reseller Manager" },
+      { property: "og:description", content: "Boss-level overview of every reseller, KYC, commission, wallet, license, order and support metric." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: DashboardWall,

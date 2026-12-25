@@ -5,11 +5,12 @@ import {
   Sun, Moon, LifeBuoy, CheckCheck, Hash, Menu, X,
 } from "lucide-react";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 import logoAsset from "@/assets/softwarevala-logo-round-v2.jpg.asset.json";
 import { SubBar } from "./SubBar";
 import { AppSidebar, useSidebarState } from "./AppSidebar";
 import { WallBanner } from "./WallBanner";
-import { NAV, isGroup, type WallNavItem, type WallNavGroup, type WallNavGroupNode } from "./nav";
+import { NAV, isGroup, type WallNavItem, type WallNavGroup } from "./nav";
 import { useSearchEntries, requestOpen, type SearchEntry } from "@/lib/searchIndex";
 import { WallBrandProvider, useWallBrand, RESELLER_BRAND, type WallBrand } from "./brand";
 
@@ -19,22 +20,21 @@ export type { WallNavItem, WallNavGroup };
 
 
 
-export function TopBar() {
-  const [mobileOpen, setMobileOpen] = useState(false);
+export function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
   const brand = useWallBrand();
   const NAV = brand.nav;
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-        <div className="mx-auto flex h-14 max-w-[1600px] items-center gap-2 px-3 sm:h-16 sm:px-6">
-          <button
+        <div className="mx-auto grid h-14 max-w-[1600px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-3 sm:px-6 lg:flex">
+          <Button variant="ghost" size="icon"
             type="button"
             aria-label="Open menu"
-            onClick={() => setMobileOpen(true)}
+            onClick={onOpenMenu}
             className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-surface hover:bg-accent lg:hidden"
           >
             <Menu className="h-4 w-4" />
-          </button>
+          </Button>
 
           <Link to={brand.home} className="flex min-w-0 shrink items-center gap-2 lg:hidden">
             <img src={logoAsset.url} alt="Software Vala" className="h-8 w-8 shrink-0 rounded-full object-cover ring-2 ring-primary/40" />
@@ -68,104 +68,7 @@ export function TopBar() {
       </header>
 
 
-      {/* Rendered as a sibling of <header> — the header uses backdrop-filter,
-          which creates a containing block for descendants and would trap the
-          drawer inside the 56px bar. Mounting outside keeps `fixed inset-0`
-          anchored to the viewport. */}
-      <MobileNavDrawer open={mobileOpen} onClose={() => setMobileOpen(false)} />
     </>
-  );
-}
-
-function MobileNavDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const brand = useWallBrand();
-  const NAV = brand.nav;
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [open, onClose]);
-
-  if (!open) return null;
-
-  const isActive = (to: string) => pathname === to || (to !== "/" && pathname.startsWith(to + "/"));
-
-  return (
-    <div className="fixed inset-0 z-[90] lg:hidden" onClick={onClose}>
-      <div className="absolute inset-0 bg-background/70 backdrop-blur-sm" />
-      <aside
-        onClick={(e) => e.stopPropagation()}
-        className="absolute inset-y-0 left-0 flex w-[85%] max-w-[320px] flex-col border-r border-border bg-popover text-popover-foreground shadow-2xl"
-      >
-        <div className="flex items-center justify-between border-b border-border px-4 py-3">
-          <div className="flex items-center gap-2">
-            <img src={logoAsset.url} alt="Software Vala" className="h-8 w-8 rounded-full object-cover ring-2 ring-primary/40" />
-            <div>
-              <div className="text-[13px] font-bold leading-tight">Software Vala</div>
-              <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{brand.product}</div>
-            </div>
-          </div>
-          <button
-            aria-label="Close menu"
-            onClick={onClose}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md hover:bg-accent"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
-        <div className="flex-1 overflow-y-auto p-2">
-          {NAV.map((n) => {
-            if (!isGroup(n)) {
-              const Icon = n.icon;
-              return (
-                <Link
-                  key={n.to}
-                  to={n.to}
-                  onClick={onClose}
-                  className={`flex items-center gap-2.5 rounded-md px-3 py-2.5 text-sm font-semibold ${
-                    isActive(n.to) ? "bg-primary-soft text-primary" : "hover:bg-accent"
-                  }`}
-                >
-                  <Icon className="h-4 w-4" />
-                  {n.label}
-                </Link>
-              );
-            }
-            const GroupIcon = n.icon;
-            return (
-              <div key={n.label} className="mt-3 first:mt-0">
-                <div className="flex items-center gap-2 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                  <GroupIcon className="h-3 w-3" />
-                  {n.label}
-                </div>
-                {n.items.map((item) => {
-                  const ItemIcon = item.icon;
-                  return (
-                    <Link
-                      key={item.to}
-                      to={item.to}
-                      onClick={onClose}
-                      className={`flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium ${
-                        isActive(item.to) ? "bg-primary-soft text-primary" : "hover:bg-accent"
-                      }`}
-                    >
-                      <ItemIcon className="h-4 w-4 text-muted-foreground" />
-                      {item.label}
-                    </Link>
-                  );
-                })}
-              </div>
-            );
-          })}
-        </div>
-      </aside>
-    </div>
   );
 }
 
@@ -179,11 +82,12 @@ export function WallShell({ children, brand = RESELLER_BRAND }: { children: Reac
 
 function WallShellInner({ children }: { children: ReactNode }) {
   const { collapsed, toggleCollapsed } = useSidebarState();
+  const [mobileOpen, setMobileOpen] = useState(false);
   return (
     <div className="flex min-h-screen w-full bg-background text-foreground">
-      <AppSidebar collapsed={collapsed} onToggleCollapsed={toggleCollapsed} />
+      <AppSidebar collapsed={collapsed} onToggleCollapsed={toggleCollapsed} mobileOpen={mobileOpen} onCloseMobile={() => setMobileOpen(false)} />
       <div className="flex min-w-0 flex-1 flex-col">
-        <TopBar />
+        <TopBar onOpenMenu={() => setMobileOpen(true)} />
         <SubBar />
         <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
           <WallBanner />
@@ -199,13 +103,13 @@ export function WallHeader({
   eyebrow, title, subtitle, actions,
 }: { eyebrow?: string; title: string; subtitle?: string; actions?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-border pb-5">
+    <div className="mb-6 grid min-w-0 gap-4 border-b border-border pb-5 sm:flex sm:flex-wrap sm:items-end sm:justify-between">
       <div className="min-w-0">
         {eyebrow && <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">{eyebrow}</div>}
         <h1 className="truncate text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
         {subtitle && <p className="mt-1.5 max-w-2xl text-sm text-muted-foreground">{subtitle}</p>}
       </div>
-      {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
+      {actions && <div className="flex min-w-0 shrink-0 flex-wrap items-center gap-2">{actions}</div>}
     </div>
   );
 }

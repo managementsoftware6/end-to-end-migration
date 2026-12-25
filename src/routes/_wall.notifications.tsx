@@ -6,6 +6,10 @@ export const Route = createFileRoute("/_wall/notifications")({
   head: () => ({ meta: [
     { title: "Notifications — Reseller Manager" },
     { name: "description", content: "Broadcast alerts, announcements and reseller notifications." },
+    { property: "og:title", content: "Notifications — Reseller Manager" },
+    { property: "og:description", content: "Broadcast alerts, announcements and reseller notifications." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ] }),
   component: () => <GenericWall config={config} />,
 });

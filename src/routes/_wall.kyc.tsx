@@ -8,6 +8,10 @@ export const Route = createFileRoute("/_wall/kyc")({
   head: () => ({ meta: [
     { title: "KYC — Reseller Manager" },
     { name: "description", content: "KYC submissions, verification and compliance." },
+    { property: "og:title", content: "KYC — Reseller Manager" },
+    { property: "og:description", content: "KYC submissions, verification and compliance." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ] }),
   component: () => <GenericWall config={config} />,
 });

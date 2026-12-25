@@ -17,6 +17,10 @@ export const Route = createFileRoute("/_wall/settings")({
   head: () => ({ meta: [
     { title: "Settings — Reseller Manager" },
     { name: "description", content: "Workspace, notifications, security and appearance settings." },
+    { property: "og:title", content: "Settings — Reseller Manager" },
+    { property: "og:description", content: "Workspace, notifications, security and appearance settings." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ] }),
   component: SettingsWall,
 });

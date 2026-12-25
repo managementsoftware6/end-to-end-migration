@@ -7,6 +7,10 @@ export const Route = createFileRoute("/_wall/reports")({
   head: () => ({ meta: [
     { title: "Reports — Reseller Manager" },
     { name: "description", content: "Scheduled reports, exports and delivery." },
+    { property: "og:title", content: "Reports — Reseller Manager" },
+    { property: "og:description", content: "Scheduled reports, exports and delivery." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ] }),
   component: () => <GenericWall config={config} />,
 });

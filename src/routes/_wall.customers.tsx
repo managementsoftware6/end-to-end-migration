@@ -34,6 +34,10 @@ export const Route = createFileRoute("/_wall/customers")({
   head: () => ({ meta: [
     { title: "Customers — Reseller Manager" },
     { name: "description", content: "Every customer brought in by every reseller." },
+    { property: "og:title", content: "Customers — Reseller Manager" },
+    { property: "og:description", content: "Every customer brought in by every reseller." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ] }),
   component: CustomersWall,
 });

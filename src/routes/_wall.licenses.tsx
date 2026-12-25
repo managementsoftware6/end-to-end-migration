@@ -6,6 +6,10 @@ export const Route = createFileRoute("/_wall/licenses")({
   head: () => ({ meta: [
     { title: "Licenses — Reseller Manager" },
     { name: "description", content: "Provisioned license keys, activations and expiry." },
+    { property: "og:title", content: "Licenses — Reseller Manager" },
+    { property: "og:description", content: "Provisioned license keys, activations and expiry." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
   ] }),
   component: () => <GenericWall config={config} />,
 });

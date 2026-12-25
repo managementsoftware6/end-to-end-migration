@@ -8,7 +8,14 @@ import { Loader2, LayoutDashboard } from "lucide-react";
 export const Route = createFileRoute("/")({
   // SSR-disabled so we can read the existing client-side auth without leaking.
   ssr: false,
-  head: () => ({ meta: [{ title: "Software Vala — Redirecting…" }] }),
+  head: () => ({ meta: [
+    { title: "Software Vala — Workspaces" },
+    { name: "description", content: "Open your Software Vala dashboard or manager workspace." },
+    { property: "og:title", content: "Software Vala — Workspaces" },
+    { property: "og:description", content: "Open your Software Vala dashboard or manager workspace." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: RoleBridge,
 });
 
